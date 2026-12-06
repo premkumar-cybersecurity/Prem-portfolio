@@ -16,7 +16,7 @@
         "A dedicated cloud defense sandbox I am preparing as I transition from completed Linux, Git, networking, and Python fundamentals into cloud security architecture.",
       caption:
         "Completed Linux, Git, networking & basic Python — currently learning cloud concepts before building out this lab.",
-      image: "assets/images/projects/cloud-security-lab.png",
+      image: "assets/images/projects/cloud-security-lab.webp",
       imageAlt: "Cloud Security Lab architecture and posture monitoring concept",
       stageLabel: "LEARNING JOURNEY",
       stageValue: "STAGE 02 OF 03 · LEARNING CLOUD CONCEPTS",
@@ -61,7 +61,7 @@
         "A zero-clutter local credential vault engineered in Python, combining authenticated AES encryption workflows with an isolated SQLite datastore.",
       caption:
         "Offline-first architecture prioritizing strong key derivation, clean vault isolation, and zero external cloud dependency.",
-      image: "assets/images/projects/password-manager-showcase.png",
+      image: "assets/images/projects/password-manager-showcase.webp",
       imageAlt: "Password Manager encrypted local credential vault interface",
       stageLabel: "ENGINEERING STAGE",
       stageValue: "STAGE 02 OF 03 · CORE HARDENING",

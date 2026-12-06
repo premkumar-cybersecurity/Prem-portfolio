@@ -45,7 +45,7 @@
       description:
         "Minimalist routine and fitness companion engineered for daily streak mastery, structured goals, and real-time cloud synchronization.",
       tech: ["HTML", "CSS", "JavaScript", "Supabase"],
-      image: "assets/images/projects/habitly-showcase.png",
+      image: "assets/images/projects/habitly-showcase.webp",
       imageAlt: "Habitly tablet and mobile habit tracking dashboard showcase",
       liveUrl: "https://habitlybyprem.netlify.app",
       githubUrl: "https://github.com/prem-cybersecurity/Habitly"
@@ -60,7 +60,7 @@
       description:
         "Zero-clutter local credential vault engineered in Python, pairing 256-bit AES encryption with an isolated SQLite datastore.",
       tech: ["Python", "AES Encryption", "SQLite"],
-      image: "assets/images/projects/password-manager-showcase.png",
+      image: "assets/images/projects/password-manager-showcase.webp",
       imageAlt: "Password Manager encrypted credential vault interface",
       liveUrl: "upcoming.html?project=password-manager",
       githubUrl: "upcoming.html?project=password-manager",
@@ -77,7 +77,7 @@
       description:
         "Dedicated cloud defense sandbox I am preparing next — expanding from Linux, Git, networking, and Python foundations into cloud security.",
       tech: ["AWS", "IAM", "Cloud Security", "Monitoring"],
-      image: "assets/images/projects/cloud-security-lab.png",
+      image: "assets/images/projects/cloud-security-lab.webp",
       imageAlt: "Cloud Security Lab posture monitoring dashboard and AWS shield",
       liveUrl: "upcoming.html?project=cloud-security-lab",
       githubUrl: "upcoming.html?project=cloud-security-lab",

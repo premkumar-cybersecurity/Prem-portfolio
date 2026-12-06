@@ -186,8 +186,7 @@
 
       if (CONTACT_CONFIG.formEndpoint) {
         const controller = typeof AbortController === "function" ? new AbortController() : null;
-        const timeoutId = controller ? window.setTimeout(() => controller.abort(), 7500) : null;
-
+        const timeoutId = controller ? window.setTimeout(() => controller.abort(), 20000) : null;
         try {
           if (submitBtn) {
             submitBtn.disabled = true;
@@ -212,7 +211,8 @@
               _captcha: "false"
             })
           });
-          if (!res.ok) throw new Error("Request failed");
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.success === "false" || data.success === false) throw new Error("Request failed");
 
           if (statusEl && statusLabel) {
             statusEl.classList.add("is-sent");
@@ -232,7 +232,7 @@
               submitBtn.innerHTML = '<span>Send Message</span><span aria-hidden="true">→</span>';
             }
           }, 1800);
-        } catch {
+        } catch (err) {
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.classList.remove("is-sending", "is-sent");
@@ -242,13 +242,12 @@
             statusEl.classList.remove("is-sent");
             statusLabel.textContent = "Direct to Prem’s inbox";
           }
-          showToast("Could not reach server — opening your email client...");
-          const targetEmail = getConfiguredEmail();
-          if (targetEmail) {
-            const subject = encodeURIComponent(`Portfolio Inquiry from ${senderName}`);
-            const body = encodeURIComponent(`From: ${senderName} (${senderEmail})\n\n${bodyText}`);
-            window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-          }
+          const timedOut = err && err.name === "AbortError";
+          showToast(
+            timedOut
+              ? "Taking longer than usual. Your message may already be delivered, so please check before resending."
+              : "Couldn't send right now. Please email prem.cybersecurity@gmail.com directly."
+          );
         } finally {
           if (timeoutId) window.clearTimeout(timeoutId);
         }
