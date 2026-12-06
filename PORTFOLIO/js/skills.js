@@ -27,7 +27,7 @@
       id: "cloud",
       kicker: "CLOUD & INFRASTRUCTURE",
       title: "Cloud & Infrastructure",
-      description: "Design, deploy and secure scalable cloud environments.",
+      description: "Currently learning cloud concepts and exploring how modern cloud and container platforms are structured and secured.",
       logos: [
         logo("AWS", "#ff9900", ["assets/images/skills/aws-logo-user.webp", "assets/icons/tools/aws.svg"]),
         logo("Azure", "#1687e8", [simple("microsoftazure", "0078D4"), devicon("azure"), "assets/icons/tools/azure.svg"]),
@@ -40,7 +40,7 @@
       id: "development",
       kicker: "PROGRAMMING & DEVELOPMENT",
       title: "Programming & Development",
-      description: "Build practical applications and scripts with programming languages and runtime tools.",
+      description: "Building practical scripts and web tools while strengthening Python, Bash, and core programming fundamentals.",
       logos: [
         logo("Python", "#3776ab", [devicon("python"), simple("python", "3776AB")]),
         logo("Bash", "#4eaa25", [devicon("bash"), simple("gnubash", "4EAA25")]),
@@ -53,7 +53,7 @@
       id: "security",
       kicker: "CYBERSECURITY TOOLS",
       title: "Security & Assessment",
-      description: "Explore, inspect and assess systems using established security tools and practices.",
+      description: "Exploring packet inspection, reconnaissance, and security testing tools through academic labs and hands-on practice.",
       logos: [
         logo("Wireshark", "#1679a7", ["assets/images/skills/wireshark-user.webp", "assets/icons/tools/wireshark.svg"]),
         logo("Nmap", "#4e8ca6", ["https://nmap.org/images/nmap-logo-64px.svg", "https://nmap.org/images/nmap-logo-64px.png", "https://nmap.org/images/nmap-project-logo.svg"]),
@@ -66,7 +66,7 @@
       id: "networking",
       kicker: "NETWORKING & SYSTEMS",
       title: "Networking & Systems",
-      description: "Understand network infrastructure, operating systems and the tools used to inspect traffic.",
+      description: "Working with Linux systems and networking fundamentals to analyze traffic, host configurations, and connectivity.",
       logos: [
         logo("Linux", "#d7a900", [devicon("linux"), simple("linux", "FCC624"), "assets/icons/tools/linux.svg"]),
         logo("Kali Linux", "#557c94", [simple("kalilinux", "557C94")]),
@@ -79,7 +79,7 @@
       id: "automation",
       kicker: "AUTOMATION & CLOUD OPERATIONS",
       title: "Automation & Operations",
-      description: "Automate infrastructure workflows, configuration and repeatable deployment tasks.",
+      description: "Learning infrastructure-as-code and CI/CD workflows alongside Bash scripting to automate repeatable tasks.",
       logos: [
         logo("Terraform", "#844fba", [simple("terraform", "844FBA")]),
         logo("Ansible", "#ee0000", [simple("ansible", "EE0000")]),
@@ -92,7 +92,7 @@
       id: "tools",
       kicker: "DEVELOPMENT WORKFLOW",
       title: "Tools & Workflow",
-      description: "Use version control, code editors and API tools to build and maintain projects.",
+      description: "Using Git and GitHub daily for version control while exploring editor workflows and API testing tools.",
       logos: [
         logo("Git", "#f05032", [devicon("git"), simple("git", "F05032")]),
         logo("GitHub", "#181717", [devicon("github"), simple("github", "181717")]),

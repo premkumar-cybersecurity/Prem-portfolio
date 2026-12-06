@@ -667,6 +667,8 @@
   .skills-page .intro-description { gap: 15px; }
   .skills-page .intro-description p { font-size: 16px; }
   .skills-page .showcase-shell { padding: 12px; border-radius: 25px; }
+  .skills-page .showcase-shell::before { inset: 6px; border-radius: 20px; }
+  .skills-page .showcase-shell::after { inset: -1px; border-radius: 26px; }
   .skills-page .category-tabs { gap: 7px; margin-bottom: 13px; }
   .skills-page .category-tab { min-height: 47px; border-radius: 14px; font-size: 11px; gap: 5px; padding: 7px 5px; }
   .skills-page .tab-icon { width: 17px; height: 17px; flex-basis: 17px; }
@@ -700,6 +702,14 @@
   .skills-page .panel-heading h3 { font-size: 23px; }
   .skills-page .logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skills-page .logo-tile { min-height: 98px; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .skills-page .logo-tile:hover,
+  .skills-page .category-tab:hover,
+  .skills-page .panel-controls button:hover {
+    transform: none;
+  }
 }
 
 @media (max-height: 760px) and (min-width: 901px) {

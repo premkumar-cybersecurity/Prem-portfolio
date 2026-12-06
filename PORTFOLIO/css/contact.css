@@ -971,19 +971,39 @@
   .email-capsule {
     width: 100%;
     padding: 6px 6px 6px 14px;
+    gap: 8px;
   }
 
   .email-direct-link {
-    font-size: 13.5px;
+    font-size: 12.5px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .copy-email-btn {
     padding: 9px 13px;
     font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .pass-flip-scene {
-    height: 380px;
+    width: min(560px, 100%);
+    height: 430px;
+  }
+
+  .pass-flip-inner {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+
+  .pass-flip-scene.is-flipped .pass-flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .pass-bezel {
+    padding: 18px 18px 20px;
   }
 
   .pass-telemetry {
@@ -992,11 +1012,19 @@
 
   .dispatch-row-2 {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
   }
 
   .pass-crystal-plinth {
     display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .dock-btn-primary:hover,
+  .back-top-pill:hover,
+  .dispatch-submit-btn:hover {
+    transform: none;
   }
 }
 

@@ -143,7 +143,11 @@
   pointer-events: none;
 }
 
-.about .badges li:focus-visible,
+.about .badges li:focus-visible {
+  outline: 2px solid #4da3ff;
+  outline-offset: 3px;
+}
+
 .about .badges li.lit {
   color: #ffffff;
   border-color: transparent;
@@ -153,20 +157,36 @@
     0 0 18px rgba(77, 163, 255, 0.22);
 }
 
-.about .badges li:focus-visible::before,
 .about .badges li.lit::before {
   opacity: 1;
 }
 
-.about .badges li:focus-visible::after,
 .about .badges li.lit::after {
   opacity: 1;
 }
 
-.about .badges li:focus-visible svg,
 .about .badges li.lit svg {
   stroke: #70d1f3;
   transform: scale(1.06);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about .badges li:focus-visible {
+    color: #ffffff;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow:
+      0 14px 26px rgba(10, 22, 46, 0.22),
+      0 0 18px rgba(77, 163, 255, 0.22);
+  }
+  .about .badges li:focus-visible::before,
+  .about .badges li:focus-visible::after {
+    opacity: 1;
+  }
+  .about .badges li:focus-visible svg {
+    stroke: #70d1f3;
+    transform: scale(1.06);
+  }
 }
 
 .about .badges li:active {
@@ -271,34 +291,60 @@
 
 @media (max-width: 900px) {
   .about {
-    grid-template-columns: 1fr;
-    padding: 84px 22px 24px;
-    gap: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 84px 22px 32px;
+    gap: 18px;
     --u: 1px;
   }
 
-  .about-copy {
+  .about-copy,
+  .about-copy.section-reveal {
+    display: contents;
+    opacity: 1;
+    transform: none;
+  }
+
+  .about .eyebrow {
+    order: 1;
+    width: 100%;
     max-width: 620px;
-    margin: 0 auto;
+    margin: 0;
+  }
+
+  .about-visual {
+    order: 2;
+    width: 100%;
+    max-width: 520px;
+    height: clamp(300px, 84vw, 460px);
+    margin: 4px 0 6px;
+  }
+
+  .about-body {
+    order: 3;
+    width: 100%;
+    max-width: 620px;
   }
 
   .about h2 {
     font-size: clamp(30px, 9vw, 54px);
-  }
-
-  .about-visual {
-    height: calc(min(86vw, 520px) + 70px);
-    margin: 0 -22px;
+    margin-bottom: 18px;
   }
 
   .about .stage {
     bottom: 0;
-    --s: min(86vw, 520px);
+    --s: min(78vw, 420px);
+  }
+
+  .about .tilt {
+    --rx: 0deg;
+    --ry: 0deg;
   }
 
   .about .tilt,
   .about .portrait {
-    bottom: 28px;
+    bottom: 18px;
   }
 
   .about .badges {

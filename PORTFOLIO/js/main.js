@@ -159,8 +159,15 @@
 
   window.addEventListener("scroll", requestUpdate, { passive: true });
   window.addEventListener("resize", requestUpdate);
+  window.addEventListener("hashchange", updateScrollIntegrity);
+  window.addEventListener("load", () => {
+    updateScrollIntegrity();
+    window.setTimeout(updateScrollIntegrity, 60);
+  });
+  window.addEventListener("pageshow", updateScrollIntegrity);
   window.addEventListener("heroThemeChange", requestUpdate);
   updateScrollIntegrity();
+  window.requestAnimationFrame(updateScrollIntegrity);
 
   // =========================================================================
   // FAST GPU-SMOOTH ANCHOR JUMPS (Prevents lag on multi-section jumps like Projects -> Home)

@@ -738,6 +738,44 @@
   }
 }
 
+@media (max-width: 520px) {
+  .hero .copy {
+    left: 18px;
+    right: 18px;
+    bottom: 72px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero .role {
+    font-size: 15px;
+    margin-top: 10px;
+  }
+
+  .hero .copy p:not(.hello) {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+
+  .hero .btns {
+    margin-top: 16px;
+  }
+
+  .hero .btn {
+    padding: 11px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .hero .btn:hover,
+  .hero .soc a:hover {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero .track {
     animation: none;

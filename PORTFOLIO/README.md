@@ -1,39 +1,58 @@
-# Prem Kumar — Unified Portfolio
+# Prem Kumar — Cloud & Cyber Security Portfolio
 
-A modular, well-ordered portfolio combining **Home**, **About**, **Education**, **Skills**, and **Projects** with continuous shared-backdrop scroll integrity (zero hard slide/PPT seams) and a persistent floating navbar across every section.
+Live Portfolio: **https://premkumar-cybersecurity.vercel.app/**
+
+A modular, responsive portfolio combining **Home**, **About**, **Education**, **Skills**, **Projects**, and **Contact** with continuous shared-backdrop transitions, a persistent floating navbar, interactive 3D hardware-inspired cards, and dedicated `upcoming.html` and `404.html` pages.
 
 ## Project Structure
 
 ```text
 PremKumar-Portfolio/
-├── index.html                  # Unified semantic HTML5 document
-├── README.md                   # Documentation & setup guide
+├── index.html                  # Primary single-page portfolio & SEO / Open Graph / Schema.org metadata
+├── upcoming.html               # Upcoming project roadmap stage (Cloud Security Lab & Password Manager)
+├── 404.html                    # Custom optical-lens 404 fallback page
+├── robots.txt                  # Search crawler rules & sitemap reference
+├── sitemap.xml                 # XML sitemap for https://premkumar-cybersecurity.vercel.app/
+├── README.md                   # Documentation & deployment guide
 ├── css/
-│   ├── base.css                # Reset, shared fixed backdrop, persistent navbar & reveals
+│   ├── base.css                # Reset, shared fixed backdrop, persistent navbar & scroll reveals
 │   ├── hero.css                # Home / Hero split-curtain Light & Cloud layers
 │   ├── about.css               # About section, flood-fill badges & 3D crystal prism
-│   ├── education.css           # Education section, campus visual & scroll timeline
-│   ├── skills.css              # Interactive 6-category technical skills showcase
-│   └── projects.css            # Interactive 4-project showcase with parallax frame
+│   ├── education.css           # Education section, campus visual & scroll-linked timeline
+│   ├── skills.css              # Interactive 6-category technical skillset showcase
+│   ├── projects.css            # Optical split-slide project carousel & lightbox
+│   ├── contact.css             # 3D flip access pass & FormSubmit encrypted dispatch form
+│   ├── upcoming.css            # Styles for upcoming.html roadmap & milestone viewer
+│   └── not-found.css           # Styles for 404.html optical lens page
 ├── js/
-│   ├── main.js                 # Link config, persistent navbar, dominance backdrop & reveals
+│   ├── main.js                 # Link config, persistent navbar, dominance backdrop & scroll reveals
 │   ├── hero.js                 # Curved split-curtain drag physics & mobile Light/Cloud toggle
 │   ├── about.js                # 3D crystal prism tilt & pointer-origin badge fill
 │   ├── education.js            # Scroll-linked timeline rail & campus image fallback
 │   ├── skills.js               # Skills category switcher, CDN/local fallbacks & scoped keys
-│   └── projects.js             # Project carousel, image transition & scoped keys
+│   ├── projects.js             # Project carousel, two-finger swipe, lightbox & upcoming routing
+│   ├── contact.js              # 3D card tilt, flip pass controls, copy email & FormSubmit AJAX
+│   ├── upcoming.js             # Dynamic project switcher & roadmap milestones for upcoming.html
+│   └── not-found.js            # Interactive optical lens tilt for 404.html
 └── assets/
+    ├── resume.pdf              # Downloadable resume PDF linked via js/main.js
+    ├── portfolio-preview.png   # 1200x630 Open Graph / Twitter social sharing banner
+    ├── favicon.png             # 192x192 Platinum Noir PR browser icon
+    ├── favicon-32x32.png       # 32x32 crisp tab icon
+    ├── favicon-16x16.png       # 16x16 crisp tab icon
+    ├── apple-touch-icon.png    # 180x180 iOS / home-screen icon
     ├── icons/tools/            # Hero marquee SVGs & offline fallbacks
     └── images/
         ├── hero/               # portrait-light.webp, tech-bg.jpg
         ├── about/              # portrait.png
         ├── education/          # nfsu-official-logo.webp, tamil-nadu-emblem.webp
         ├── skills/             # aws-logo-user.webp, wireshark-user.webp
-        └── projects/           # pnr-monitor.webp, habitly-showcase.png, password-manager-showcase.png, cloud-security-lab.png
+        ├── projects/           # pnr-monitor.webp, habitly-showcase.png, password-manager-showcase.png, cloud-security-lab.png
+        └── contact/            # cloud-shield-crest.jpg
 ```
 
-## Configuration
+## Configuration & Deployment Notes
 
-1. Open `js/main.js` and fill in your real links inside the `LINKS` object (`resume`, `github`, `linkedin`, `email`).
-2. If hosting a local resume PDF, place `resume.pdf` in the root folder next to `index.html`.
-3. Preview locally using VS Code Live Server (`index.html`) or any static HTTP server.
+1. **External Links & Resume**: Update social/email/resume URLs inside `LINKS` in [js/main.js](js/main.js). Your downloadable PDF lives at [assets/resume.pdf](assets/resume.pdf).
+2. **Contact Form (FormSubmit)**: [js/contact.js](js/contact.js) submits directly via AJAX to `formsubmit.co`. After deploying to a new live domain, send one test message and click the one-time activation link delivered to your Gmail inbox.
+3. **Static Hosting (Vercel)**: `index.html`, `upcoming.html`, `404.html`, `robots.txt`, and `sitemap.xml` are static-ready with zero build steps required.
