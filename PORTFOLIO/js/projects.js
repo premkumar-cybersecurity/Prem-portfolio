@@ -154,6 +154,7 @@
           data-index="${idx}"
           data-pos="${idx === 0 ? 0 : idx === 1 ? 1 : idx === total - 1 ? -1 : 2}"
           aria-hidden="${idx === 0 ? "false" : "true"}"
+          ${idx === 0 ? "" : "inert"}
         >
           <div class="slide-surface">
             <div class="slide-media" data-inspect="${idx}">
@@ -331,6 +332,7 @@
       const targetPos = targets[idx];
       slide.dataset.pos = String(targetPos);
       slide.setAttribute("aria-hidden", targetPos === 0 ? "false" : "true");
+      slide.toggleAttribute("inert", targetPos !== 0);
     });
 
     activeIndex = normalized;

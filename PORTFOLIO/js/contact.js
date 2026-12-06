@@ -96,8 +96,8 @@
     isFlipped = Boolean(nextFlipped);
     passStage.classList.toggle("is-flipped", isFlipped);
 
-    if (passFront) passFront.setAttribute("aria-hidden", String(isFlipped));
-    if (passBack) passBack.setAttribute("aria-hidden", String(!isFlipped));
+    if (passFront) { passFront.setAttribute("aria-hidden", String(isFlipped)); passFront.toggleAttribute("inert", isFlipped); }
+    if (passBack) { passBack.setAttribute("aria-hidden", String(!isFlipped)); passBack.toggleAttribute("inert", !isFlipped); }
     if (togglePassBtn) togglePassBtn.setAttribute("aria-expanded", String(isFlipped));
     if (dockToggleLabel) {
       dockToggleLabel.textContent = isFlipped ? "Show Pass" : "Write a Message";

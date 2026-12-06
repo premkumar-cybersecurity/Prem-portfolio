@@ -30,7 +30,7 @@
       description: "Currently learning cloud concepts and exploring how modern cloud and container platforms are structured and secured.",
       logos: [
         logo("AWS", "#ff9900", ["assets/images/skills/aws-logo-user.webp", "assets/icons/tools/aws.svg"]),
-        logo("Azure", "#1687e8", [simple("microsoftazure", "0078D4"), devicon("azure"), "assets/icons/tools/azure.svg"]),
+        logo("Azure", "#1687e8", [devicon("azure"), "assets/icons/tools/azure.svg"]),
         logo("GCP", "#4285f4", [simple("googlecloud", "4285F4"), devicon("googlecloud"), "assets/icons/tools/gcp.svg"]),
         logo("Docker", "#2496ed", [simple("docker", "2496ED"), devicon("docker")]),
         logo("Kubernetes", "#326ce5", [simple("kubernetes", "326CE5"), devicon("kubernetes", "plain"), "assets/icons/tools/kubernetes.svg"])
