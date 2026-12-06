@@ -200,20 +200,29 @@
 
           const res = await fetch(CONTACT_CONFIG.formEndpoint, {
             method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
             signal: controller ? controller.signal : undefined,
             body: JSON.stringify({
               name: senderName,
               email: senderEmail,
               message: bodyText,
+              _replyto: senderEmail,
               _honey: "",
               _subject: `New Portfolio Contact from ${senderName}`,
-              _captcha: "false"
+              _captcha: "false",
+              _template: "table"
             })
           });
           const data = await res.json().catch(() => ({}));
-          if (!res.ok || data.success === "false" || data.success === false) throw new Error("Request failed");
-
+          console.log("FormSubmit response:", res.status, data);
+          if (!res.ok || data.success === "false" || data.success === false) {
+            const serverErr = new Error(data.message || `HTTP ${res.status}`);
+            serverErr.serverMessage = data.message || "";
+            throw serverErr;
+          }
           if (statusEl && statusLabel) {
             statusEl.classList.add("is-sent");
             statusLabel.textContent = "Message Dispatched ✓";
@@ -233,6 +242,7 @@
             }
           }, 1800);
         } catch (err) {
+          console.error("Contact form error:", err);
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.classList.remove("is-sending", "is-sent");
@@ -242,12 +252,15 @@
             statusEl.classList.remove("is-sent");
             statusLabel.textContent = "Direct to Prem’s inbox";
           }
+          const serverMsg = err && err.serverMessage ? String(err.serverMessage) : "";
           const timedOut = err && err.name === "AbortError";
-          showToast(
-            timedOut
-              ? "Taking longer than usual. Your message may already be delivered, so please check before resending."
-              : "Couldn't send right now. Please email prem.cybersecurity@gmail.com directly."
-          );
+          if (timedOut) {
+            showToast("Taking longer than usual. Your message may already be delivered, so please check before resending.");
+          } else if (/activat/i.test(serverMsg)) {
+            showToast("Form needs activation — click 'Activate Form' in prem.cybersecurity@gmail.com (check Spam too).");
+          } else {
+            showToast("Couldn't send right now. Please email prem.cybersecurity@gmail.com directly.");
+          }
         } finally {
           if (timeoutId) window.clearTimeout(timeoutId);
         }
