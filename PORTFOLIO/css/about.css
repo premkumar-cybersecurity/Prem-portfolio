@@ -1,0 +1,319 @@
+/* ==========================================================================
+   ABOUT SECTION (Transparent over Shared Backdrop, Crystal Stage & Badges)
+   ========================================================================== */
+
+.about {
+  --u: clamp(0.72px, min(0.0732vw, 0.153vh), 1.35px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3vw;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(88px, 10vh, 108px) 5vw clamp(36px, 5vh, 64px);
+  overflow: visible;
+  background: transparent;
+  color: #17191f;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+.about-copy {
+  max-width: calc(var(--u) * 640);
+}
+
+.about .eyebrow,
+.about h3 {
+  font-size: max(12px, calc(var(--u) * 14));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #545b6d;
+}
+
+.about .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.about .eyebrow::before {
+  content: "";
+  width: 52px;
+  height: 2px;
+  background: #6b7284;
+}
+
+.about h2 {
+  margin: calc(var(--u) * 18) 0 calc(var(--u) * 22);
+  font-size: max(30px, calc(var(--u) * 58));
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  color: #0e1014;
+}
+
+.about h2 span {
+  background: linear-gradient(100deg, #3a4356, #7c87a3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-copy > p:not(.eyebrow) {
+  margin-bottom: calc(var(--u) * 13);
+  font-size: max(14px, calc(var(--u) * 16.5));
+  line-height: 1.6;
+  color: #2b2f39;
+}
+
+.about strong {
+  color: #0b0c10;
+}
+
+.about h3 {
+  margin: calc(var(--u) * 24) 0 calc(var(--u) * 14);
+}
+
+.about .badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 12);
+  list-style: none;
+  padding: 0;
+}
+
+.about .badges li {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(var(--u) * 12) calc(var(--u) * 20);
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: linear-gradient(#fff, #f6f7fa);
+  box-shadow: 0 10px 22px rgba(35, 45, 75, 0.1), 0 2px 5px rgba(35, 45, 75, 0.06);
+  font-size: max(13px, calc(var(--u) * 14.5));
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: 0;
+  transition: color 0.35s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
+}
+
+.about .badges svg {
+  width: 1.35em;
+  height: 1.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.28s ease, transform 0.28s ease;
+}
+
+/* Unified midnight-obsidian surface & fine sky-blue rim highlight */
+.about .badges li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 140% at var(--mx, 50%) var(--my, 50%), rgba(77, 163, 255, 0.22), transparent 62%),
+    linear-gradient(145deg, #0b1322 0%, #15233a 100%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.about .badges li::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: linear-gradient(120deg, rgba(112, 209, 243, 0.85), rgba(122, 92, 255, 0.65));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.about .badges li:focus-visible,
+.about .badges li.lit {
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 26px rgba(10, 22, 46, 0.22),
+    0 0 18px rgba(77, 163, 255, 0.22);
+}
+
+.about .badges li:focus-visible::before,
+.about .badges li.lit::before {
+  opacity: 1;
+}
+
+.about .badges li:focus-visible::after,
+.about .badges li.lit::after {
+  opacity: 1;
+}
+
+.about .badges li:focus-visible svg,
+.about .badges li.lit svg {
+  stroke: #70d1f3;
+  transform: scale(1.06);
+}
+
+.about .badges li:active {
+  transform: translateY(-1px) scale(0.96);
+}
+
+/* ---------- Portrait & 3D Crystal Box Stage ---------- */
+.about-visual {
+  align-self: stretch;
+  position: relative;
+  min-width: 0;
+}
+
+.about .stage {
+  --s: min(42vw, 84vh, 740px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: -2vh;
+  perspective: 1200px;
+}
+
+.about .tilt {
+  position: absolute;
+  left: 50%;
+  bottom: calc(2vh + 18px);
+  width: var(--s);
+  height: calc(var(--s) * 0.86);
+  transform: translateX(-50%) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+}
+
+.about .slab {
+  position: absolute;
+  inset: 0;
+  border-radius: 40px;
+}
+
+.about .back {
+  inset: -5% 7% 9% -4%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(145deg, rgba(190, 205, 238, 0.35), rgba(255, 255, 255, 0.15));
+  box-shadow: 0 20px 50px rgba(55, 72, 120, 0.1);
+  transform: translateZ(-50px) rotateZ(-4deg);
+}
+
+.about .crystal {
+  overflow: hidden;
+  border: 1.5px solid #fff;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0.95) 0 17%, rgba(255, 255, 255, 0.3) 17.3% 31%, transparent 31.3% 62%, rgba(255, 255, 255, 0.55) 62.3% 67%, transparent 67.3%),
+    radial-gradient(75% 60% at 85% 95%, rgba(122, 92, 255, 0.17), transparent 70%),
+    radial-gradient(65% 55% at 5% 80%, rgba(77, 163, 255, 0.2), transparent 70%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(207, 218, 241, 0.5) 55%, rgba(236, 240, 250, 0.8));
+  box-shadow:
+    0 35px 70px -10px rgba(45, 62, 112, 0.27),
+    0 8px 20px rgba(45, 62, 112, 0.1),
+    inset 0 0 0 1px rgba(120, 140, 190, 0.18),
+    inset 3px 3px 12px #fff,
+    inset -14px -18px 40px rgba(125, 148, 205, 0.24);
+}
+
+.about .bevel {
+  position: absolute;
+  inset: 17px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 1px rgba(110, 132, 185, 0.17), inset 0 0 28px rgba(255, 255, 255, 0.75);
+}
+
+.about .prism {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 3px;
+  background: conic-gradient(from var(--spin, 20deg), transparent, #4da3ff 12%, transparent 24%, transparent 45%, #ffb36b 55%, #7a5cff 64%, transparent 76%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.about .crystal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(40% 32% at var(--gx, 30%) var(--gy, 15%), #fff, transparent);
+  opacity: 0.65;
+}
+
+.about .portrait {
+  position: absolute;
+  bottom: calc(2vh + 18px);
+  left: 50%;
+  height: calc(var(--s) * 1.01);
+  width: auto;
+  transform: translateX(calc(-50% + var(--px, 0px)));
+  filter: drop-shadow(0 22px 34px rgba(25, 35, 70, 0.22));
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 900px) {
+  .about {
+    grid-template-columns: 1fr;
+    padding: 84px 22px 24px;
+    gap: 20px;
+    --u: 1px;
+  }
+
+  .about-copy {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .about h2 {
+    font-size: clamp(30px, 9vw, 54px);
+  }
+
+  .about-visual {
+    height: calc(min(86vw, 520px) + 70px);
+    margin: 0 -22px;
+  }
+
+  .about .stage {
+    bottom: 0;
+    --s: min(86vw, 520px);
+  }
+
+  .about .tilt,
+  .about .portrait {
+    bottom: 28px;
+  }
+
+  .about .badges {
+    gap: 10px;
+  }
+
+  .about .badges li {
+    padding: 10px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about .badges li,
+  .about .badges li::before,
+  .about .badges svg {
+    transition: none;
+  }
+}

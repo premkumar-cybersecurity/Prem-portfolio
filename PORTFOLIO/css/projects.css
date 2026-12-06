@@ -1,0 +1,1032 @@
+/* ==========================================================================
+   PROJECTS SECTION — ARCHITECTURAL OPTICAL SPLIT-SLIDE
+   ========================================================================== */
+.projects-section {
+  --slide-width: min(980px, 74vw);
+  --slide-height: clamp(336px, 27.5vw, 420px);
+  --slide-step: calc(var(--slide-width) + clamp(32px, 4vw, 62px));
+  --glide-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  /* Extra top padding guarantees clear breathing room beneath the persistent navbar */
+  padding: max(92px, 11vh) 0 max(36px, 4.5vh);
+  scroll-margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.projects-section *,
+.projects-section *::before,
+.projects-section *::after {
+  box-sizing: border-box;
+}
+
+.projects-section h2,
+.projects-section h3,
+.projects-section p,
+.projects-section figure {
+  margin: 0;
+}
+
+.projects-section .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Subtle section-level atmospheric radial mists */
+.projects-ambient {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.projects-ambient-blue {
+  width: min(760px, 68vw);
+  height: min(460px, 42vw);
+  left: 12%;
+  top: 22%;
+  background: radial-gradient(circle, rgba(77, 163, 255, 0.14) 0%, transparent 68%);
+}
+
+.projects-ambient-violet {
+  width: min(720px, 62vw);
+  height: min(460px, 42vw);
+  right: 10%;
+  top: 26%;
+  background: radial-gradient(circle, rgba(122, 92, 255, 0.12) 0%, rgba(255, 179, 107, 0.08) 44%, transparent 70%);
+}
+
+/* ---------- Centered Editorial Header ---------- */
+.projects-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 24px;
+  margin-bottom: clamp(14px, 2.2vh, 24px);
+}
+
+.projects-eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #607087;
+  margin-bottom: 6px;
+}
+
+.projects-title {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: clamp(1.95rem, 3.2vw, 2.95rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  color: #0e1017;
+}
+
+.projects-title em {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #5a6d85;
+}
+
+/* ---------- Spatial Slide Stage & Floating Orbs ---------- */
+.projects-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: calc(var(--slide-height) + 38px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slides-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1600px;
+  touch-action: pan-y;
+  cursor: grab;
+  contain: layout style;
+}
+
+.slides-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.slides-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Sculpted frosted navigation orbs */
+.stage-orb {
+  position: absolute;
+  top: 47%;
+  transform: translateY(-50%);
+  z-index: 12;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.92);
+  color: #162133;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow:
+    0 12px 26px rgba(24, 39, 75, 0.12),
+    0 0 0 1px rgba(77, 163, 255, 0.14),
+    inset 0 1px 0 #ffffff;
+  transition:
+    transform 0.24s var(--glide-ease),
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.24s ease;
+}
+
+.stage-orb svg {
+  width: 19px;
+  height: 19px;
+}
+
+.stage-orb-prev {
+  left: max(16px, calc(50% - var(--slide-width) / 2 - 66px));
+}
+
+.stage-orb-next {
+  right: max(16px, calc(50% - var(--slide-width) / 2 - 66px));
+}
+
+.stage-orb:hover {
+  transform: translateY(-50%) scale(1.08);
+  background: #0b1424;
+  color: #ffffff;
+  border-color: rgba(112, 209, 243, 0.65);
+  box-shadow:
+    0 14px 32px rgba(10, 22, 44, 0.22),
+    0 0 22px rgba(77, 163, 255, 0.32);
+}
+
+.stage-orb:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+/* ---------- GPU-Smooth Optical Monolith Slide Card ---------- */
+.project-slide {
+  --mx: 50%;
+  --my: 50%;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --drag-x: 0px;
+
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: var(--slide-width);
+  height: var(--slide-height);
+  border-radius: 28px;
+  padding: 9px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(235, 242, 255, 0.88) 50%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 24px 54px rgba(24, 38, 72, 0.13),
+    0 8px 20px rgba(24, 38, 72, 0.08);
+  transform-origin: center center;
+  transition:
+    transform 0.5s var(--glide-ease),
+    opacity 0.42s ease,
+    box-shadow 0.35s ease;
+  will-change: transform, opacity;
+}
+
+.project-slide.is-snap {
+  transition: none !important;
+}
+
+.project-slide.is-interactive-drag {
+  transition: opacity 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Iridescent prism rim + interactive cursor-reactive border glow */
+.project-slide::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 29.5px;
+  padding: 2px;
+  background:
+    radial-gradient(
+      340px circle at var(--mx) var(--my),
+      rgba(112, 209, 243, 1) 0%,
+      rgba(122, 92, 255, 0.78) 42%,
+      rgba(255, 179, 107, 0.5) 75%,
+      transparent 100%
+    ),
+    linear-gradient(
+      115deg,
+      rgba(77, 163, 255, 0.72) 0%,
+      rgba(122, 92, 255, 0.58) 50%,
+      rgba(255, 179, 107, 0.68) 100%
+    );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.28;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Soft optical floor glow under active card */
+.project-slide::after {
+  content: "";
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: -24px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(77, 163, 255, 0.24) 0%,
+    rgba(122, 92, 255, 0.16) 44%,
+    transparent 76%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+/* Circular position states */
+.project-slide[data-pos="0"] {
+  z-index: 5;
+  opacity: 1;
+  transform: translate3d(calc(-50% + var(--drag-x)), -50%, 0) scale(1) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  box-shadow:
+    0 26px 58px rgba(17, 30, 58, 0.16),
+    0 0 30px rgba(77, 163, 255, 0.22),
+    0 0 56px rgba(122, 92, 255, 0.14);
+  pointer-events: auto;
+}
+
+.project-slide[data-pos="0"]::before {
+  opacity: 0.92;
+}
+
+.project-slide[data-pos="0"]::after {
+  opacity: 1;
+}
+
+.project-slide[data-pos="0"]:hover {
+  box-shadow:
+    0 30px 64px rgba(17, 30, 58, 0.18),
+    0 0 42px rgba(77, 163, 255, 0.34),
+    0 0 72px rgba(122, 92, 255, 0.22);
+}
+
+.project-slide[data-pos="0"]:hover::before {
+  opacity: 1;
+}
+
+.project-slide[data-pos="-1"] {
+  z-index: 3;
+  opacity: 0.62;
+  transform: translate3d(calc(-50% - var(--slide-step) + var(--drag-x)), -50%, -90px) scale(0.87) rotateY(6deg);
+  cursor: pointer;
+}
+
+.project-slide[data-pos="1"] {
+  z-index: 3;
+  opacity: 0.62;
+  transform: translate3d(calc(-50% + var(--slide-step) + var(--drag-x)), -50%, -90px) scale(0.87) rotateY(-6deg);
+  cursor: pointer;
+}
+
+.project-slide[data-pos="-1"]:hover,
+.project-slide[data-pos="1"]:hover {
+  opacity: 0.88;
+  box-shadow:
+    0 22px 48px rgba(24, 38, 72, 0.16),
+    0 0 32px rgba(77, 163, 255, 0.28);
+}
+
+.project-slide[data-pos="-1"]:hover::before,
+.project-slide[data-pos="1"]:hover::before {
+  opacity: 0.85;
+}
+
+.project-slide[data-pos="-2"] {
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(calc(-50% - var(--slide-step) * 1.9), -50%, -180px) scale(0.76);
+  pointer-events: none;
+}
+
+.project-slide[data-pos="2"] {
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(calc(-50% + var(--slide-step) * 1.9), -50%, -180px) scale(0.76);
+  pointer-events: none;
+}
+
+/* ---------- Inner Architectural Split ---------- */
+.slide-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  background: #07111e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+
+/* Subtle alabaster frost veil over inactive neighbor cards */
+.slide-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(240, 245, 253, 0.36);
+  opacity: 1;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.project-slide[data-pos="0"] .slide-surface::after {
+  opacity: 0;
+}
+
+.project-slide[data-pos="-1"]:hover .slide-surface::after,
+.project-slide[data-pos="1"]:hover .slide-surface::after {
+  opacity: 0.14;
+}
+
+/* Left visual artwork pane */
+.slide-media {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #091423;
+  cursor: zoom-in;
+}
+
+.project-slide:not([data-pos="0"]) .slide-media {
+  cursor: pointer;
+}
+
+.slide-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s var(--glide-ease);
+}
+
+.project-slide[data-pos="0"] .slide-media:hover img {
+  transform: scale(1.03);
+}
+
+/* Subtle specular sheen across artwork */
+.slide-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.02) 28%,
+    transparent 55%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Quiet hover affordance pill on visual pane */
+.media-expand-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(244, 248, 255, 0.94);
+  background: rgba(7, 15, 28, 0.72);
+  border: 1px solid rgba(151, 207, 239, 0.28);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s var(--glide-ease);
+  pointer-events: none;
+}
+
+.media-expand-hint svg {
+  width: 12px;
+  height: 12px;
+}
+
+.project-slide[data-pos="0"] .slide-media:hover .media-expand-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Luminous vertical prism divider */
+.slide-media::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1.5px;
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    rgba(112, 209, 243, 0.2) 0%,
+    rgba(112, 209, 243, 0.92) 34%,
+    rgba(122, 92, 255, 0.76) 68%,
+    rgba(255, 179, 107, 0.28) 100%
+  );
+  box-shadow: 0 0 12px rgba(112, 209, 243, 0.42);
+}
+
+/* Right Smoked Midnight-Obsidian Wing */
+.slide-panel {
+  position: relative;
+  height: 100%;
+  padding: clamp(18px, 2vw, 26px) clamp(20px, 2.1vw, 28px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  background:
+    radial-gradient(280px 210px at var(--mx) var(--my), rgba(77, 163, 255, 0.16) 0%, transparent 72%),
+    radial-gradient(240px 200px at 14% 8%, rgba(77, 163, 255, 0.16) 0%, transparent 72%),
+    radial-gradient(240px 220px at 94% 92%, rgba(122, 92, 255, 0.14) 0%, transparent 74%),
+    linear-gradient(155deg, rgba(7, 16, 29, 0.98) 0%, rgba(11, 24, 42, 0.99) 54%, rgba(6, 13, 24, 1) 100%);
+  color: #f4f7fc;
+}
+
+.panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #dce9f8;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(151, 207, 239, 0.24);
+}
+
+.status-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-pill[data-tone="dev"] .status-dot {
+  background: #47c5ff;
+  box-shadow: 0 0 8px rgba(71, 197, 255, 0.85);
+}
+
+.status-pill[data-tone="done"] .status-dot {
+  background: #35d49a;
+  box-shadow: 0 0 8px rgba(53, 212, 154, 0.85);
+}
+
+.status-pill[data-tone="upcoming"] .status-dot {
+  background: #ffb36b;
+  box-shadow: 0 0 8px rgba(255, 179, 107, 0.85);
+}
+
+.slide-watermark {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: clamp(1.7rem, 2.3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.11);
+  pointer-events: none;
+}
+
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slide-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #79b8ec;
+}
+
+.slide-category::before {
+  content: "";
+  width: 14px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #4da3ff, #7a5cff);
+}
+
+.slide-title {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: clamp(1.42rem, 2vw, 1.88rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  background: linear-gradient(125deg, #ffffff 30%, #c8dcf5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slide-description {
+  font-family: "DM Sans", "Inter", sans-serif;
+  font-size: clamp(12.8px, 0.98vw, 13.8px);
+  font-weight: 400;
+  line-height: 1.58;
+  letter-spacing: 0.005em;
+  color: #a4b5cc;
+  max-width: 37ch;
+}
+
+/* Compact tech tool pills with crisp small SVG logos */
+.slide-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #dbe7f6;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(164, 200, 236, 0.2);
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+}
+
+.tech-chip-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.tech-chip-logo svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.project-slide[data-pos="0"] .tech-chip:hover {
+  background: rgba(77, 163, 255, 0.14);
+  border-color: rgba(112, 209, 243, 0.56);
+  transform: translateY(-1px);
+}
+
+/* Action Buttons: View Live & Source Code (GitHub) */
+.slide-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(151, 207, 239, 0.14);
+}
+
+.project-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.22s var(--glide-ease),
+    box-shadow 0.24s ease,
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.project-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.project-btn-live {
+  background: linear-gradient(135deg, #4da3ff 0%, #70d1f3 100%);
+  color: #061221;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 8px 20px rgba(77, 163, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.project-btn-live:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 12px 26px rgba(77, 163, 255, 0.42),
+    0 0 18px rgba(112, 209, 243, 0.45);
+}
+
+.project-btn-code {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4eefb;
+  border: 1px solid rgba(164, 200, 236, 0.28);
+}
+
+.project-btn-code:hover {
+  transform: translateY(-1.5px);
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(151, 207, 239, 0.62);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(7, 16, 30, 0.36);
+}
+
+/* ---------- Bottom Precision Progress Rail ---------- */
+.projects-rail {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 90vw);
+  margin-top: clamp(4px, 1vh, 10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+}
+
+.rail-track {
+  position: relative;
+  width: min(520px, 84vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(124, 146, 184, 0.24);
+  overflow: hidden;
+}
+
+.rail-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 25%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4da3ff 0%, #7a5cff 100%);
+  box-shadow: 0 0 10px rgba(77, 163, 255, 0.45);
+  transition: transform 0.48s var(--glide-ease);
+}
+
+.rail-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.rail-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 4px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #6c7b90;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.rail-tab::after {
+  content: "·";
+  position: absolute;
+  right: -12px;
+  color: rgba(108, 123, 144, 0.45);
+  pointer-events: none;
+}
+
+.rail-tab:last-child::after {
+  display: none;
+}
+
+.rail-tab-index {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.65;
+  letter-spacing: 0.04em;
+}
+
+.rail-tab:hover {
+  color: #1c283b;
+}
+
+.rail-tab[aria-selected="true"] {
+  color: #0e1017;
+  font-weight: 700;
+}
+
+.rail-tab[aria-selected="true"] .rail-tab-index {
+  color: #3274d9;
+  opacity: 1;
+}
+
+/* ---------- Subtle Feedback Toast ---------- */
+.projects-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #eef5ff;
+  background: rgba(8, 17, 32, 0.92);
+  border: 1px solid rgba(112, 209, 243, 0.42);
+  box-shadow: 0 16px 36px rgba(6, 13, 24, 0.28);
+}
+
+.projects-toast[hidden] {
+  display: none;
+}
+
+/* ---------- Minimal Optical Lightbox ---------- */
+.project-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.project-lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 13, 24, 0.78);
+}
+
+.lightbox-frame {
+  position: relative;
+  z-index: 1;
+  width: min(1040px, 94vw);
+  padding: 10px;
+  border-radius: 24px;
+  background: rgba(15, 25, 42, 0.94);
+  border: 1px solid rgba(151, 207, 239, 0.34);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-frame img {
+  display: block;
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 15px;
+  background: #060d18;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(7, 15, 28, 0.84);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.lightbox-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.lightbox-close:hover {
+  transform: scale(1.08);
+  background: #0b1424;
+}
+
+.lightbox-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 10px 4px;
+  color: #f4f7fc;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lightbox-category {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9eb4cf;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1100px) {
+  .projects-section {
+    --slide-width: min(860px, 84vw);
+    --slide-height: clamp(340px, 38vw, 420px);
+    --slide-step: calc(var(--slide-width) + 26px);
+  }
+
+  .stage-orb-prev {
+    left: 14px;
+  }
+
+  .stage-orb-next {
+    right: 14px;
+  }
+}
+
+@media (max-width: 860px) {
+  .projects-section {
+    --slide-width: min(560px, 90vw);
+    --slide-height: auto;
+    --slide-step: calc(var(--slide-width) + 24px);
+    padding: 84px 0 38px;
+  }
+
+  .projects-stage {
+    height: 550px;
+  }
+
+  .project-slide {
+    top: 48%;
+    height: 515px;
+    padding: 8px;
+    border-radius: 24px;
+  }
+
+  .project-slide::before {
+    border-radius: 25px;
+  }
+
+  .slide-surface {
+    grid-template-columns: 1fr;
+    grid-template-rows: 210px 1fr;
+    border-radius: 17px;
+  }
+
+  .slide-media::after {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 1.5px;
+    background: linear-gradient(
+      90deg,
+      rgba(112, 209, 243, 0.2) 0%,
+      rgba(112, 209, 243, 0.92) 40%,
+      rgba(122, 92, 255, 0.76) 72%,
+      rgba(255, 179, 107, 0.28) 100%
+    );
+  }
+
+  .slide-panel {
+    padding: 16px 18px 18px;
+  }
+
+  .slide-watermark {
+    font-size: 1.65rem;
+  }
+
+  .stage-orb {
+    width: 38px;
+    height: 38px;
+  }
+
+  .stage-orb-prev {
+    left: 8px;
+  }
+
+  .stage-orb-next {
+    right: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .projects-stage {
+    height: 530px;
+  }
+
+  .project-slide {
+    width: 91vw;
+    height: 495px;
+  }
+
+  .slide-surface {
+    grid-template-rows: 185px 1fr;
+  }
+
+  .project-btn {
+    flex: 1;
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
+
+  .rail-tabs {
+    gap: 4px 12px;
+  }
+
+  .rail-tab {
+    font-size: 11.5px;
+  }
+
+  .rail-tab::after {
+    right: -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-slide,
+  .slide-media img,
+  .rail-fill,
+  .stage-orb {
+    transition: none !important;
+  }
+}

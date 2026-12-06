@@ -1,0 +1,292 @@
+/* ==========================================================================
+   BASE STYLES, SHARED AMBIENT BACKDROP & PERSISTENT NAVBAR
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --nav-ink: #0f1218;
+  --light-alpha: 0;
+  --hero-fade-alpha: 0;
+}
+
+body.is-nav-jumping .backdrop-aura {
+  transition: none !important;
+}
+
+body.is-nav-jumping .site-nav,
+body.is-nav-jumping .hero .hero-nav {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body {
+  margin: 0;
+  background: #060a12;
+  color: #111821;
+  font-family: "Inter", "DM Sans", "Segoe UI", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, ul, figure {
+  margin: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #4da3ff;
+  outline-offset: 3px;
+}
+
+/* ---------- Shared Fixed Backdrop (Seamless Page Integrity) ---------- */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.backdrop-dark {
+  position: absolute;
+  inset: 0;
+  background: #060a12;
+}
+
+.backdrop-light {
+  position: absolute;
+  inset: 0;
+  opacity: var(--light-alpha, 0);
+  background:
+    radial-gradient(920px 620px at 60% 45%, #ffffff, transparent 70%),
+    radial-gradient(620px 520px at 8% 10%, #dfe6f5, transparent 70%),
+    linear-gradient(135deg, #f7f8fb 0%, #eef2f8 52%, #e9edf5 100%);
+  will-change: opacity;
+}
+
+.backdrop-aura {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+  will-change: opacity;
+}
+
+.aura-about {
+  background:
+    radial-gradient(880px 580px at 65% 48%, rgba(255, 255, 255, 0.9), transparent 72%),
+    radial-gradient(560px 460px at 12% 14%, rgba(212, 223, 244, 0.45), transparent 72%);
+}
+
+.aura-education {
+  background:
+    radial-gradient(ellipse at 51% 16%, rgba(213, 226, 245, 0.68), transparent 46%),
+    radial-gradient(640px 480px at 85% 80%, rgba(200, 220, 242, 0.28), transparent 70%);
+}
+
+.aura-skills {
+  background:
+    radial-gradient(ellipse at 73% 48%, rgba(216, 228, 245, 0.72), transparent 48%),
+    radial-gradient(520px 400px at 10% 82%, rgba(224, 233, 246, 0.4), transparent 72%);
+}
+
+.aura-projects {
+  background:
+    radial-gradient(ellipse at 73% 43%, rgba(210, 225, 240, 0.74), transparent 45%),
+    radial-gradient(580px 420px at 14% 20%, rgba(255, 255, 255, 0.65), transparent 70%);
+}
+
+.aura-contact {
+  background:
+    radial-gradient(960px 620px at 26% 48%, rgba(255, 255, 255, 0.88), transparent 70%),
+    radial-gradient(620px 500px at 84% 38%, rgba(206, 224, 248, 0.56), transparent 68%),
+    radial-gradient(580px 480px at 72% 82%, rgba(216, 212, 248, 0.36), transparent 70%);
+}
+
+body[data-active-section="about"] .aura-about,
+body[data-active-section="education"] .aura-education,
+body[data-active-section="skills"] .aura-skills,
+body[data-active-section="projects"] .aura-projects,
+body[data-active-section="contact"] .aura-contact {
+  opacity: calc(var(--light-alpha, 0));
+}
+
+.page-flow {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+}
+
+/* ---------- Persistent Floating Navbar (Shared Across All Sections) ---------- */
+.site-nav {
+  position: fixed;
+  z-index: 60;
+  top: clamp(12px, 1.5vh, 20px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 5px;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: var(--nav-ink);
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 30px rgba(24, 38, 70, 0.1), inset 0 1px 0 #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.site-nav.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.site-nav.is-dark {
+  color: #ffffff;
+  background: rgba(14, 20, 32, 0.72);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.site-nav .links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.site-nav .links a {
+  font-size: 13.5px;
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+  color: inherit;
+  opacity: 0.72;
+  transition: opacity 0.22s ease, background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.site-nav .links a:hover {
+  opacity: 1;
+}
+
+.site-nav .links a.on {
+  opacity: 1;
+  color: #ffffff;
+  background: linear-gradient(145deg, #0b1322 0%, #152236 100%);
+  box-shadow: 0 6px 16px rgba(9, 17, 32, 0.24);
+}
+
+.site-nav.is-dark .links a.on {
+  color: #0b1322;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+.site-nav .menu {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .site-nav {
+    left: auto;
+    right: 16px;
+    transform: translateY(-6px);
+    width: auto;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 8px;
+  }
+
+  .site-nav.is-visible {
+    transform: translateY(0);
+  }
+
+  .site-nav .menu {
+    display: block;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .site-nav .links {
+    display: none;
+    position: absolute;
+    left: auto;
+    right: 0;
+    top: calc(100% + 8px);
+    width: 230px;
+    flex-direction: column;
+    padding: 10px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #0f1218;
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  }
+
+  .site-nav.is-dark .links {
+    background: rgba(16, 23, 37, 0.96);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .site-nav .links a {
+    margin: 0;
+    padding: 10px 14px;
+  }
+
+  .site-nav .links a.on {
+    border: 0;
+    font-weight: 600;
+  }
+
+  .site-nav.open .links {
+    display: flex;
+  }
+}
+
+/* ---------- Gentle Section Entry Reveal ---------- */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.section-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .section-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .backdrop-aura,
+  .site-nav {
+    transition: none !important;
+  }
+}

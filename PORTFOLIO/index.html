@@ -1,1169 +1,743 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1018">
 
-    <!-- ==============SEO=========================== -->
+  <!-- Primary SEO -->
+  <title>Prem Kumar | Cyber Security &amp; Cloud Security Portfolio</title>
+  <meta name="title" content="Prem Kumar | Cyber Security &amp; Cloud Security Portfolio">
+  <meta name="description" content="Portfolio of Prem Kumar, Cyber Security student at NFSU Guwahati specializing in Cloud Security, DevSecOps, AWS/Azure/GCP, and secure full-stack engineering.">
+  <meta name="keywords" content="Prem Kumar, Cyber Security, Cloud Security, Cloud Security Engineer, DevSecOps, AWS, Azure, GCP, Application Security, NFSU Guwahati, Portfolio">
+  <meta name="author" content="Prem Kumar">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://premkumar-portfolio-kohl.vercel.app/">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="Prem Kumar Portfolio">
+  <meta property="og:url" content="https://premkumar-portfolio-kohl.vercel.app/">
+  <meta property="og:title" content="Prem Kumar | Cyber Security &amp; Cloud Security Portfolio">
+  <meta property="og:description" content="Securing AWS, Azure &amp; GCP infrastructure with automation, container defense, and practical full-stack security builds.">
+  <meta property="og:image" content="https://premkumar-portfolio-kohl.vercel.app/assets/portfolio-preview.png">
+  <meta property="og:image:secure_url" content="https://premkumar-portfolio-kohl.vercel.app/assets/portfolio-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Prem Kumar — Cloud Security Engineer Portfolio Preview">
 
-    <title>Prem Kumar | Cyber Security Portfolio</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://premkumar-portfolio-kohl.vercel.app/">
+  <meta name="twitter:title" content="Prem Kumar | Cyber Security &amp; Cloud Security Portfolio">
+  <meta name="twitter:description" content="Securing AWS, Azure &amp; GCP infrastructure with automation, container defense, and practical full-stack security builds.">
+  <meta name="twitter:image" content="https://premkumar-portfolio-kohl.vercel.app/assets/portfolio-preview.png">
+  <meta name="twitter:image:alt" content="Prem Kumar — Cloud Security Engineer Portfolio Preview">
 
-    <meta name="title" content="Prem Kumar | Cyber Security Portfolio">
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Prem Kumar",
+    "url": "https://premkumar-portfolio-kohl.vercel.app/",
+    "image": "https://premkumar-portfolio-kohl.vercel.app/assets/portfolio-preview.png",
+    "jobTitle": "Cyber Security Student & Aspiring Cloud Security Engineer",
+    "description": "Cyber Security student at NFSU Guwahati focused on Cloud Security, DevSecOps, AWS, networking, and secure software engineering.",
+    "email": "mailto:prem.cybersecurity@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "IN"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "National Forensic Sciences University, Guwahati"
+    },
+    "sameAs": [
+      "https://github.com/premkumar-cybersecurity",
+      "https://www.linkedin.com/in/premkumar-cybersecurity"
+    ]
+  }
+  </script>
 
-    <meta name="description"
-        content="Portfolio of Prem Kumar, a Cyber Security student specializing in Cloud Security, AI Security, and practical cybersecurity projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
 
-    <meta name="keywords"
-        content="Prem Kumar, Cyber Security, Cybersecurity Portfolio, Cloud Security, AI Security, Ethical Hacking, Secure Software Development, NFSU, Portfolio">
-
-    <meta name="author" content="Prem Kumar">
-
-    <meta name="robots" content="index, follow">
-
-    <meta name="theme-color" content="#0D0D0D">
-
-    <link rel="canonical" href="https://premkumar-portfolio-kohl.vercel.app">
-
-    <!-- ========================================= -->
-    <!-- OPEN GRAPH -->
-    <!-- ========================================= -->
-
-    <meta property="og:type" content="website">
-
-    <meta property="og:image:alt" content="Prem Kumar Cyber Security Portfolio Preview">
-
-    <meta property="og:title" content="Prem Kumar | Cyber Security Portfolio">
-
-    <meta property="og:description"
-        content="Cyber Security student specializing in Cloud Security, AI Security, and practical cybersecurity projects.">
-
-    <meta property="og:url" content="https://premkumar-portfolio-kohl.vercel.app">
-
-    <meta property="og:image" content="https://premkumar-portfolio-kohl.vercel.app/assets/portfolio-preview.png">
-
-    <meta property="og:image:width" content="1200">
-
-    <meta property="og:image:height" content="630">
-
-    <meta property="og:site_name" content="Prem Kumar Portfolio">
-
-    <!-- ========================================= -->
-    <!-- TWITTER -->
-    <!-- ========================================= -->
-
-    <meta name="twitter:card" content="summary_large_image">
-
-    <meta name="twitter:title" content="Prem Kumar | Cyber Security Portfolio">
-
-    <meta name="twitter:image:alt" content="Prem Kumar Cyber Security Portfolio Preview">
-
-    <meta name="twitter:description"
-        content="Cyber Security student specializing in Cloud Security, AI Security, and practical cybersecurity projects.">
-
-    <meta name="twitter:image" content="https://premkumar-portfolio-kohl.vercel.app/assets/portfolio-preview.png">
-
-    <meta name="twitter:url" content="https://premkumar-portfolio-kohl.vercel.app">
-
-    <!-------------------------------- CSS--------------------------------- -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- ---------------------------Google Font------------------------------>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
-    <link rel="icon" type="image/png" href="assets/favicon.png">
-
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TM12X3JXGB"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-TM12X3JXGB');
-    </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/education.css">
+  <link rel="stylesheet" href="css/skills.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/contact.css?v=2">
 </head>
-
 <body>
-
-
-    <div class="cursor-glow"></div>
-
-
-    <!-- ================= NAVBAR ================= -->
-
-    <nav class="navbar">
-
-        <div class="menu-toggle">
-            <i class="fas fa-bars"></i>
-        </div>
-
-        <ul class="nav-links">
-
-            <li><a href="#home">Home</a></li>
-
-            <li><a href="#about">About</a></li>
-
-            <li><a href="#education">Education</a></li>
-
-            <li><a href="#skills">Skills</a></li>
-
-            <li><a href="#projects">Projects</a></li>
-
-            <li><a href="#certificates">Certificates</a></li>
-
-            <li><a href="#experience">Experience</a></li>
-
-            <li><a href="#achievements">Achievements</a></li>
-
-            <li><a href="#contact">Contact</a></li>
-
-        </ul>
-
-    </nav>
-
-    <!-- ================= HERO ================= -->
-
-    <section id="home" class="hero">
-
-        <div class="hero-text reveal">
-
-            <h3 class="delay-1">Hello, I'm</h3>
-
-            <h1 class="delay-2">Prem Kumar</h1>
-
-            <h2 class="delay-3">Cyber Security Student</h2>
-
-            <p class="delay-4">
-                Passionate about cybersecurity, secure software development,
-                and building practical solutions that make digital systems safer.
-            </p>
-
-            <div class="hero-buttons delay-5">
-
-                <a href="assets/resume.pdf" class="btn">Download Resume</a>
-
-                <a href="#projects" class="btn btn-outline">View Projects</a>
-            </div>
-
-            <div class="social-icons delay-6">
-                <a href="mailto:prem.cybersecurity@gmail.com" data-name="Email" target="_blank">
-
-                    <i class="fas fa-envelope"></i>
-
-                </a>
-
-                <a href="https://github.com/premkumar-cybersecurity" data-name="GitHub" target="_blank">
-
-                    <i class="fab fa-github"></i>
-
-                </a>
-
-                <a href="https://www.linkedin.com/in/premkumar-cybersecurity" data-name="LinkedIn" target="_blank">
-
-                    <i class="fab fa-linkedin"></i>
-
-                </a>
-
-            </div>
-
-        </div>
-
-        <div class="hero-image reveal delay-7">
-
-            <img src="assets/profile.jpg" alt="Profile">
-
-        </div>
-
-    </section>
-
-    <!-- ================= ABOUT ================= -->
-
-    <section id="about" class="about">
-
-        <div class="section-heading">
-            <span class="fade-up">ABOUT</span>
-            <h2 class="fade-up">Who I Am</h2>
-        </div>
-
-        <div class="about-container">
-
-            <div class="about-image">
-                <img src="assets/profile.jpg" alt="Prem Kumar">
-            </div>
-
-            <div class="about-content">
-
-                <h3>My Journey</h3>
-
-                <p>
-                    Currently pursuing an Integrated B.Tech + M.Tech in Cyber Security at the
-                    <strong>National Forensic Sciences University (NFSU)</strong>. I am passionate
-                    about securing digital systems through practical learning and real-world
-                    projects. My primary interests include <strong>Cloud Security</strong>,
-                    <strong>AI Security</strong>, <strong>Secure Software Development</strong>,
-                    and <strong>Cyber Security</strong>. My goal is to build innovative,
-                    reliable, and secure solutions while continuously expanding my technical
-                    expertise.
-                </p>
-
-                <div class="about-highlights">
-
-                    <div><i class="fas fa-shield-halved"></i> Cyber Security</div>
-
-                    <div><i class="fas fa-cloud"></i> Cloud Security</div>
-
-                    <div><i class="fas fa-brain"></i> AI Security</div>
-
-                    <div class="about-skill">
-                        <i class="fas fa-code"></i>
-                        <span>Secure Development</span>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="about-cards">
-
-            <div class="info-card scroll-card">
-                <i class="fas fa-graduation-cap"></i>
-                <h4>Education</h4>
-                <p>Integrated B.Tech + M.Tech</p>
-            </div>
-
-            <div class="info-card scroll-card">
-                <i class="fas fa-shield-halved"></i>
-                <h4>Specialization</h4>
-                <p>Cyber Security</p>
-            </div>
-
-            <div class="info-card scroll-card">
-                <i class="fas fa-layer-group"></i>
-                <h4>Focus Areas</h4>
-                <p>Cloud Security<br>AI Security<br>Ethical Hacking</p>
-            </div>
-
-            <div class="info-card scroll-card">
-                <i class="fas fa-bullseye"></i>
-                <h4>Career Goal</h4>
-                <p>Cloud Security Engineer</p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= EDUCATION ================= -->
-
-    <section id="education" class="education">
-
-        <div class="section-heading">
-            <span class="fade-up">EDUCATION</span>
-            <h2 class="fade-up">Academic Journey</h2>
-        </div>
-
-
-        <div class="timeline">
-
-            <!-- NFSU -->
-            <div class="timeline-progress"></div>
-
-            <div class="timeline-item left">
-
-                <div class="timeline-content">
-
-                    <span class="year">2024 - Present</span>
-
-                    <h3>National Forensic Sciences University</h3>
-
-                    <h4>Integrated B.Tech + M.Tech</h4>
-
-                    <p>
-
-                        Currently pursuing an Integrated B.Tech + M.Tech
-                        in Cyber Security while building strong foundations
-                        in secure software development, networking and
-                        cloud security.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-            <!-- MODEL SCHOOL -->
-
-            <div class="timeline-item right">
-
-                <div class="timeline-content">
-
-                    <span class="year">2022 - 2024</span>
-
-                    <h3>Sivaganga District Government Model School</h3>
-
-                    <h4>Higher Secondary (11 & 12)</h4>
-
-                    <p>
-
-                        Successfully qualified through the Government
-                        Model School Entrance Examination and completed
-                        Higher Secondary education.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-            <!-- SCHOOL -->
-
-            <div class="timeline-item left">
-
-                <div class="timeline-content">
-
-                    <span class="year">Up to 2022</span>
-
-                    <h3>Government Model Higher Secondary School</h3>
-
-                    <h4>Keelapoongudi</h4>
-
-                    <p>
-
-                        Completed Secondary School education while
-                        developing a strong interest in computers
-                        and technology.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ================= SKILLS ================= -->
-
-    <section id="skills" class="skills">
-
-        <div class="section-heading">
-            <span class="fade-up">TECHNICAL SKILLS</span>
-            <h2 class="fade-up">Technologies, Domains & Tools</h2>
-        </div>
-
-        <div class="skills-grid">
-
-            <!-- Cyber Security -->
-
-            <div class="skill-card scroll-card">
-
-                <i class="fas fa-shield-halved"></i>
-
-                <h3>Cyber Security</h3>
-
-                <ul>
-                    <li>Threat Analysis</li>
-                    <li>Security Fundamentals</li>
-                    <li>Risk Assessment</li>
-                </ul>
-
-                <span class="skill-badge learning">
-                    Currently Learning
-                </span>
-
-            </div>
-
-            <!-- Cloud Security -->
-
-            <div class="skill-card scroll-card">
-
-                <i class="fas fa-cloud"></i>
-
-                <h3>Cloud Security</h3>
-
-                <ul>
-                    <li>AWS Fundamentals</li>
-                    <li>Identity & Access Management</li>
-                    <li>Cloud Security Concepts</li>
-                </ul>
-
-                <span class="skill-badge learning">
-                    Currently Learning
-                </span>
-
-            </div>
-
-            <!-- AI Security -->
-
-            <div class="skill-card scroll-card">
-
-                <i class="fas fa-brain"></i>
-
-                <h3>AI Security</h3>
-
-                <ul>
-                    <li>Prompt Security</li>
-                    <li>AI Risk & Safety</li>
-                    <li>LLM Security</li>
-                </ul>
-
-                <span class="skill-badge learning">
-                    Currently Learning
-                </span>
-
-            </div>
-
-            <!-- Networking -->
-
-            <div class="skill-card scroll-card">
-
-                <i class="fas fa-network-wired"></i>
-
-                <h3>Networking</h3>
-
-                <ul>
-                    <li>TCP/IP</li>
-                    <li>DNS</li>
-                    <li>Routing</li>
-                    <li>Firewalls</li>
-                </ul>
-
-                <span class="skill-badge foundation">
-                    Building Strong Foundation
-                </span>
-
-            </div>
-
-            <!-- Programming -->
-
-            <div class="skill-card scroll-card">
-
-                <i class="fas fa-code"></i>
-
-                <h3>Programming</h3>
-
-                <ul>
-                    <li>Python</li>
-                    <li>Java</li>
-                    <li>C++</li>
-                    <li>HTML • CSS • JavaScript</li>
-                </ul>
-
-                <span class="skill-badge foundation">
-                    Continuously Improving
-                </span>
-
-            </div>
-
-            <!-- Tools -->
-
-            <div class="skill-card scroll-card">
-
-                <i class="fas fa-screwdriver-wrench"></i>
-
-                <h3>Tools & Platforms</h3>
-
-                <ul>
-                    <li>Git</li>
-                    <li>GitHub</li>
-                    <li>Linux</li>
-                    <li>VS Code</li>
-                </ul>
-
-                <span class="skill-badge tools">
-                    Daily Development Tools
-                </span>
-
-            </div>
-
-        </div>
-
-    </section>
-    <!-- ================= PROJECTS ================= -->
-
-    <section id="projects" class="projects">
-
-        <div class="section-heading">
-            <span class="fade-up">PROJECTS</span>
-            <h2 class="fade-up">Featured Work</h2>
-        </div>
-
-        <div class="projects-grid">
-
-            <!-- Portfolio Website -->
-
-            <div class="project-card scroll-card">
-
-                <div class="project-image">
-
-                    <img src="assets/project1.png">
-
-                    <span class="project-status completed">
-                        Completed
-                    </span>
-
-
-                </div>
-
-                <div class="project-content">
-
-                    <h3>Personal Portfolio</h3>
-
-
-
-                    <p>
-                        A modern responsive portfolio website showcasing my
-                        academic journey, technical skills, and projects with a
-                        clean black & white design.
-                    </p>
-
-                    <div class="tech-stack">
-
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-
-                    </div>
-
-                    <div class="project-buttons">
-
-                        <a href="https://premkumar-portfolio-kohl.vercel.app/" target="_blank" class="project-btn">
-
-                            <i class="fas fa-arrow-up-right-from-square"></i>
-                            <span>View Live</span>
-
-                        </a>
-
-                        <a href="https://github.com/premkumar-cybersecurity/Prem-portfolio" target="_blank"
-                            class="project-btn outline">
-
-                            <i class="fab fa-github"></i>
-                            <span>Source Code</span>
-
-                        </a>
-
-                    </div>
-
-
-
-                </div>
-
-            </div>
-
-
-            <div class="project-card scroll-card">
-
-                <div class="project-image">
-
-                    <img src="assets/project2.png" alt="Habitly Habit Tracker">
-
-                    <span class="project-status completed">
-                        Completed
-                    </span>
-
-                </div>
-
-                <div class="project-content">
-
-                    <h3>Habitly</h3>
-
-                    <p>
-                        A modern habit tracking web application designed to help users
-                        build consistent routines, track daily progress, and keep their
-                        habit data synchronized across sessions.
-                    </p>
-
-                    <div class="tech-stack">
-
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                        <span>Google Drive</span>
-
-                    </div>
-
-                    <div class="project-buttons">
-
-                        <a href="https://habitlybyprem.netlify.app" target="_blank" rel="noopener noreferrer"
-                            class="project-btn">
-
-                            <i class="fas fa-arrow-up-right-from-square"></i>
-                            <span>View Live</span>
-
-                        </a>
-
-                        <a href="https://github.com/prem-cybersecurity/Habitly" target="_blank"
-                            rel="noopener noreferrer" class="project-btn outline">
-
-                            <i class="fab fa-github"></i>
-                            <span>Source Code</span>
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-            <!-- Cloud Security Lab -->
-
-            <div class="project-card scroll-card">
-
-                <div class="project-image">
-
-                    <img src="assets/project3.png" alt="Cloud Security">
-
-                    <span class="project-status planned">Planned</span>
-
-                </div>
-
-                <div class="project-content">
-
-                    <h3>Cloud Security Lab</h3>
-
-                    <p>
-                        Future project focused on cloud security concepts,
-                        IAM policies, AWS security and best practices.
-                    </p>
-
-                    <div class="tech-stack">
-
-                        <span>AWS</span>
-                        <span>Cloud</span>
-                        <span>Security</span>
-
-                    </div>
-
-                    <div class="project-buttons">
-
-                        <a href="#" class="project-btn">Upcoming</a>
-
-                        <a href="coming-soon.html?project=Cloud Security Lab#projects" class="project-btn outline">
-                            Roadmap
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= CERTIFICATES ================= -->
-
-    <section id="certificates" class="certificates">
-
-        <div class="section-heading">
-
-            <span class="fade-up">CERTIFICATES</span>
-
-            <h2 class="fade-up">Learning Journey</h2>
-
-        </div>
-
-        <div class="certificate-grid">
-
-            <!-- Certificate 1 -->
-
-            <!-- Certificate 1 -->
-
-            <div class="certificate-card scroll-card">
-
-                <div class="certificate-image">
-
-                    <img src="assets/certificate1.jpg"
-                        alt="Cisco Networking Academy Introduction to Cybersecurity Certificate">
-
-                    <span class="certificate-status">Completed</span>
-
-                </div>
-
-                <div class="certificate-content">
-
-                    <h3>Introduction to Cybersecurity</h3>
-
-                    <p>
-                        Completed the Cisco Networking Academy Introduction to Cybersecurity
-                        course, covering cybersecurity fundamentals, common threats,
-                        vulnerabilities, attacks, and basic security practices.
-                    </p>
-
-                    <span class="certificate-provider">
-                        Cisco Networking Academy
-                    </span>
-
-                    <a href="assets/certificate1.jpg" target="_blank" class="certificate-btn">
-
-                        View Certificate
-
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- Certificate 2 -->
-
-            <div class="certificate-card scroll-card">
-
-                <div class="certificate-image">
-
-                    <img src="assets/certificate2.jpg" alt="Certificate">
-
-                    <span class="certificate-status">Demo</span>
-
-                </div>
-
-                <div class="certificate-content">
-
-                    <h3>My Demo Certificate 2</h3>
-
-                    <p>.</p>
-
-                    <span class="certificate-provider">
-                        Demo Organization
-                    </span>
-
-                    <a href="assets/certificate2.jpg" target="_blank" class="certificate-btn">
-
-                        View Certificate
-
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- Certificate 3 -->
-
-            <div class="certificate-card scroll-card">
-
-                <div class="certificate-image">
-
-                    <img src="assets/certificate3.jpg" alt="Certificate">
-
-                    <span class="certificate-status">Demo</span>
-
-                </div>
-
-                <div class="certificate-content">
-
-                    <h3>My Demo Certificate 3</h3>
-
-                    <p>.</p>
-
-                    <span class="certificate-provider">
-                        Demo Organization
-                    </span>
-
-                    <a href="assets/certificate3.jpg" target="_blank" class="certificate-btn">
-
-                        View Certificate
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= PROFESSIONAL JOURNEY ================= -->
-
-    <section id="experience" class="experience">
-
-        <div class="section-heading">
-
-            <span class="fade-up">PROFESSIONAL JOURNEY</span>
-
-            <h2 class="fade-up">Preparing for the Industry</h2>
-
-        </div>
-
-        <div class="journey-grid">
-
-            <!-- Current Status -->
-
-            <div class="journey-card scroll-card">
-
-                <i class="fas fa-user-graduate"></i>
-
-                <h3>Current Status</h3>
-
-                <p>
-                    Pursuing an Integrated B.Tech + M.Tech in Cyber Security at
-                    the National Forensic Sciences University while continuously
-                    expanding my technical knowledge through academic learning and
-                    practical projects.
-                </p>
-
-                <span class="journey-badge">
-                    Currently Pursuing
-                </span>
-
-            </div>
-
-            <!-- Internship -->
-
-            <div class="journey-card scroll-card">
-
-                <i class="fas fa-briefcase"></i>
-
-                <h3>Internship Goal</h3>
-
-                <p>
-                    Actively preparing for internship opportunities in
-                    Cyber Security, Cloud Security and AI Security to
-                    gain real-world industry experience.
-                </p>
-
-                <span class="journey-badge">
-                    Open to Opportunities
-                </span>
-
-            </div>
-
-            <!-- Learning -->
-
-            <div class="journey-card scroll-card">
-
-                <i class="fas fa-rocket"></i>
-
-                <h3>Currently Building</h3>
-
-                <p>
-                    Strengthening practical skills through portfolio
-                    development, security-focused projects and continuous
-                    learning to prepare for a professional career.
-                </p>
-
-                <span class="journey-badge">
-                    Continuous Learning
-                </span>
-
-            </div>
-
-        </div>
-
-        <div class="journey-quote">
-
-            <blockquote>
-
-                "Every expert was once a beginner. I believe consistent learning,
-                practical experience and perseverance are the foundation of a
-                successful cybersecurity career."
-
-            </blockquote>
-
-        </div>
-
-    </section>
-    <!-- ================= ACHIEVEMENTS ================= -->
-
-    <section id="achievements" class="achievements">
-
-        <div class="section-heading">
-
-            <span class="fade-up">ACHIEVEMENTS</span>
-
-            <h2 class="fade-up">Milestones & Accomplishments</h2>
-
-        </div>
-
-        <div class="achievement-grid">
-
-            <div class="achievement-card scroll-card">
-
-                <i class="fas fa-university"></i>
-
-                <h3>NFSU Admission</h3>
-
-                <p>
-                    Successfully secured admission into
-                    the National Forensic Sciences University
-                    to pursue an Integrated B.Tech + M.Tech
-                    in Cyber Security.
-                </p>
-
-            </div>
-
-            <div class="achievement-card scroll-card">
-
-                <i class="fas fa-school"></i>
-
-                <h3>Government Model School</h3>
-
-                <p>
-                    Successfully qualified through the
-                    entrance examination and completed
-                    Higher Secondary education.
-                </p>
-
-            </div>
-
-            <div class="achievement-card scroll-card">
-
-                <i class="fas fa-laptop-code"></i>
-
-                <h3>Portfolio Website</h3>
-
-                <p>
-                    Designed, developed and deployed
-                    a responsive personal portfolio using
-                    HTML, CSS, JavaScript, GitHub & Vercel.
-                </p>
-
-            </div>
-
-            <div class="achievement-card scroll-card">
-
-                <i class="fas fa-chart-line"></i>
-
-                <h3>Continuous Learning</h3>
-
-                <p>
-                    Continuously improving practical skills
-                    in Cyber Security, Cloud Security,
-                    AI Security and Software Development.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!--CONTACT SECTION-->
-    <section id="contact" class="pk-contact">
-
-        <div class="pk-contact-header">
-            <h2>Let's Connect</h2>
-            <p>
-                Interested in internships, collaborations or cybersecurity projects?
-                I'd love to hear from you.
-            </p>
-        </div>
-
-        <div class="pk-contact-wrapper">
-
-            <!-- LEFT CARD -->
-            <div class="pk-profile-card">
-
-                <div class="pk-photo-box">
-                    <img src="assets/profile.jpg" alt="Prem Kumar">
-                </div>
-
-                <h3>Prem Kumar</h3>
-
-                <div class="pk-status">
-                    <span class="pk-dot"></span>
-                    Open to Opportunities
-                </div>
-
-                <div class="pk-social-buttons">
-
-                    <a href="mailto:prem.cybersecurity@gmail.com" class="pk-social-btn">
-                        <i class="fas fa-envelope"></i>
-                        <span>Email</span>
-                    </a>
-
-                    <a href="https://github.com/premkumar-cybersecurity" target="_blank" class="pk-social-btn">
-
-                        <i class="fab fa-github"></i>
-                        <span>GitHub</span>
-
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/premkumar-cybersecurity" target="_blank" class="pk-social-btn">
-
-                        <i class="fab fa-linkedin"></i>
-                        <span>LinkedIn</span>
-
-                    </a>
-
-                </div>
-
-                <a href="assets/resume.pdf" download class="pk-resume-btn">
-
-                    <i class="fas fa-download"></i>
-
-                    Download Resume
-
-                </a>
-
-            </div>
-
-            <!-- RIGHT FORM -->
-
-            <div class="pk-form-card">
-
-                <div class="pk-form-title">
-
-                    <h3>Contact Me</h3>
-                    <p>
-                        Let's discuss internships, projects or collaborations.
-                        I'll reply as soon as possible.
-                    </p>
-
-                </div>
-
-                <form id="pkContactForm" action="https://formsubmit.co/prem.cybersecurity@gmail.com" method="POST">
-
-                    <input type="hidden" name="_captcha" value="false">
-
-                    <input type="hidden" name="_subject" value="New Portfolio Contact">
-
-                    <div class="pk-input-group">
-
-                        <input type="text" name="name" placeholder="Name" required>
-
-                    </div>
-
-                    <div class="pk-input-group">
-
-                        <input type="email" name="email" placeholder="Email" required>
-
-                    </div>
-
-                    <div class="pk-input-group">
-
-                        <input type="text" name="subject" placeholder="Subject" required>
-
-                    </div>
-
-                    <div class="pk-input-group">
-
-                        <textarea placeholder="Message" rows="5" required></textarea>
-
-                    </div>
-
-                    <button class="pk-send-btn" type="submit">
-
-                        <i class="fas fa-paper-plane"></i>
-
-                        Send Secure Message
-
-                    </button>
-
-                </form>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer class="footer">
-
-        <div class="terminal">
-
-            <div class="terminal-header">
-
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-
-                <p>terminal</p>
-
-            </div>
-
-            <div class="terminal-body">
-
-                <p><span class="prompt">$</span> whoami</p>
-
-                <p class="answer">Prem Kumar</p>
-
-                <p><span class="prompt">$</span> role</p>
-
-                <p class="answer">Cyber Security Student</p>
-
-                <p><span class="prompt">$</span> university</p>
-
-                <p class="answer">National Forensic Sciences University</p>
-
-                <p><span class="prompt">$</span> status</p>
-
-                <p class="answer">Currently Learning</p>
-
-                <p><span class="prompt">$</span> focus</p>
-
-                <p class="answer">
-                    Cyber Security • Cloud Security • AI Security
-                </p>
-
-                <p><span class="prompt">$</span> location</p>
-
-                <p class="answer">Tamil Nadu,India</p>
-
-                <p class="cursor-line">
-
-                    <span class="prompt">$</span>
-
-                    <span class="cursor"></span>
-
-                </p>
-
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-
-            <p>
-
-                © 2026 Prem Kumar • Built with HTML, CSS & JavaScript
-
-            </p>
-
-            <p>
-
-                Hosted using GitHub & Vercel
-
-            </p>
-
-        </div>
-
-    </footer>
-
-    <div id="successToast" class="success-toast">
-
-        <i class="fas fa-check-circle"></i>
-
-        <div>
-
-            <strong>Message Sent Successfully</strong>
-
-            <p>
-                Thanks for contacting me.
-                I'll get back to you soon.
-            </p>
-
-        </div>
-
+  <!-- Shared fixed background: prevents hard slide-like transitions between sections -->
+  <div class="page-backdrop" id="page-backdrop" aria-hidden="true">
+    <div class="backdrop-dark"></div>
+    <div class="backdrop-light"></div>
+    <div class="backdrop-aura aura-about"></div>
+    <div class="backdrop-aura aura-education"></div>
+    <div class="backdrop-aura aura-skills"></div>
+    <div class="backdrop-aura aura-projects"></div>
+    <div class="backdrop-aura aura-contact"></div>
+  </div>
+
+  <!-- Persistent floating navbar across all sections once scrolled past top of Home -->
+  <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+    <div class="links" id="site-nav-links">
+      <a class="on" href="#hero" data-nav="hero">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#education" data-nav="education">Education</a>
+      <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#contact" data-nav="contact">Contact</a>
     </div>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav-links">☰</button>
+  </nav>
 
-    <script src="script.js"></script>
+  <main class="page-flow" id="page-flow">
+    <!-- ==================== 1. HOME / HERO ==================== -->
+    <section class="hero" id="hero" data-section="hero" aria-label="Introduction">
+      <div class="layer light">
+        <div class="stage">
+          <div class="orbit"></div>
+          <div class="halo"></div>
+          <img class="me" src="assets/images/hero/portrait-light.webp" alt="Prem Kumar">
+        </div>
 
+        <nav class="hero-nav" aria-label="Hero navigation">
+          <div class="links">
+            <a class="on" href="#hero" data-nav="hero">Home</a>
+            <a href="#about" data-nav="about">About</a>
+            <a href="#education" data-nav="education">Education</a>
+            <a href="#skills" data-nav="skills">Skills</a>
+            <a href="#projects" data-nav="projects">Projects</a>
+            <a href="#contact" data-nav="contact">Contact</a>
+          </div>
+          <button class="menu" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+        </nav>
+
+        <div class="copy">
+          <p class="hello">Hello, I’m</p>
+          <h1>Prem <br>Kumar</h1>
+          <div class="role">Cyber Security Student<span>building the cloud, securely</span></div>
+          <p>Passionate about cybersecurity, secure software development, and building practical solutions that make digital systems safer.</p>
+          <div class="btns">
+            <a class="btn dk" data-link="resume" href="#">Download Resume</a>
+            <a class="btn gh" href="#projects">My Works ↗</a>
+          </div>
+          <div class="soc">
+            <a data-link="github" href="#" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+              </svg>
+            </a>
+            <a data-link="linkedin" href="#" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path>
+              </svg>
+            </a>
+            <a data-link="email" href="#" aria-label="Email" title="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+                <path d="m4 6.5 8 6 8-6"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <span class="chip badge"><i></i>NFSU Guwahati · 3rd Year</span>
+      </div>
+
+      <div class="layer tech">
+        <div class="stage">
+          <img class="bg" src="assets/images/hero/tech-bg.jpg" alt="Prem Kumar working on cloud security">
+          <div class="pulse"></div>
+        </div>
+        <div class="shade"></div>
+
+        <nav class="hero-nav" aria-label="Hero cloud navigation">
+          <div class="links">
+            <a class="on" href="#hero" data-nav="hero">Home</a>
+            <a href="#about" data-nav="about">About</a>
+            <a href="#education" data-nav="education">Education</a>
+            <a href="#skills" data-nav="skills">Skills</a>
+            <a href="#projects" data-nav="projects">Projects</a>
+            <a href="#contact" data-nav="contact">Contact</a>
+          </div>
+          <button class="menu" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+        </nav>
+
+        <div class="copy">
+          <span class="chip"><i></i>Cloud · Network · DevSecOps</span>
+          <h1>Prem <br>Kumar</h1>
+          <div class="role">Cloud Security Engineer<span>in the Making</span></div>
+          <p>Securing AWS, Azure and GCP environments with containers, automation and an attacker’s mindset.</p>
+          <div class="btns">
+            <a class="btn glow" data-link="resume" href="#">Download Resume</a>
+            <a class="btn out" href="#projects">My Works ↗</a>
+          </div>
+          <div class="dock">
+            <div class="cap">Tools I work with</div>
+            <div class="mq">
+              <div class="track">
+                <div class="it"><img src="assets/icons/tools/aws.svg" alt="">AWS</div>
+                <div class="it"><img src="assets/icons/tools/azure.svg" alt="">Azure</div>
+                <div class="it"><img src="assets/icons/tools/gcp.svg" alt="">GCP</div>
+                <div class="it"><b>Docker</b></div>
+                <div class="it"><img src="assets/icons/tools/kubernetes.svg" alt="">Kubernetes</div>
+                <div class="it"><img src="assets/icons/tools/linux.svg" alt="">Linux</div>
+                <div class="it"><img src="assets/icons/tools/wireshark.svg" alt="">Wireshark</div>
+                <div class="it"><b>Nmap</b></div>
+                <!-- Duplicate items for seamless infinite marquee -->
+                <div class="it" aria-hidden="true"><img src="assets/icons/tools/aws.svg" alt="">AWS</div>
+                <div class="it" aria-hidden="true"><img src="assets/icons/tools/azure.svg" alt="">Azure</div>
+                <div class="it" aria-hidden="true"><img src="assets/icons/tools/gcp.svg" alt="">GCP</div>
+                <div class="it" aria-hidden="true"><b>Docker</b></div>
+                <div class="it" aria-hidden="true"><img src="assets/icons/tools/kubernetes.svg" alt="">Kubernetes</div>
+                <div class="it" aria-hidden="true"><img src="assets/icons/tools/linux.svg" alt="">Linux</div>
+                <div class="it" aria-hidden="true"><img src="assets/icons/tools/wireshark.svg" alt="">Wireshark</div>
+                <div class="it" aria-hidden="true"><b>Nmap</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <span class="chip badge"><i></i>NFSU Guwahati · 3rd Year</span>
+      </div>
+
+      <svg class="curve" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4da3ff"/>
+            <stop offset=".4" stop-color="#ffd2a3"/>
+            <stop offset=".65" stop-color="#ff9f55"/>
+            <stop offset="1" stop-color="#7a5cff"/>
+          </linearGradient>
+        </defs>
+        <path class="g2"/>
+        <path class="g1"/>
+        <path class="line"/>
+      </svg>
+
+      <div class="divider">
+        <div class="knob" tabindex="0" role="slider" aria-label="Theme reveal" aria-valuemin="0" aria-valuemax="100">‹›</div>
+      </div>
+      <div class="toggle">
+        <button type="button" data-pos="100">Light</button>
+        <button type="button" data-pos="0">Cloud</button>
+      </div>
+      <div class="hint" id="hint">⟷ Drag to reveal my cloud security side</div>
+    </section>
+
+    <!-- ==================== 2. ABOUT ==================== -->
+    <section class="about" id="about" data-section="about" aria-labelledby="about-title">
+      <div class="about-copy section-reveal">
+        <p class="eyebrow">About me</p>
+        <h2 id="about-title">Beyond the Code.<br>Focused on <span>Security</span>.</h2>
+
+        <p>I'm <strong>Prem Kumar</strong>, a Cyber Security student passionate about understanding how modern technologies work and how they can be secured.</p>
+        <p>My primary interest lies in <strong>Cloud Security</strong>, where I'm exploring cloud infrastructure, security architecture, networking, Linux and automation. I enjoy learning by building practical projects, experimenting with security tools and solving real-world technical challenges.</p>
+        <p>Currently, I'm working towards becoming a <strong>Cloud Security Engineer</strong>, continuously expanding my knowledge and turning what I learn into practical solutions.</p>
+
+        <h3>Areas of interest</h3>
+        <ul class="badges">
+          <li tabindex="0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18Z"/></svg>
+            <span>Cloud Security</span>
+          </li>
+          <li tabindex="0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m6.5 6.5 3.6 3.6m7.4-3.6-3.6 3.6m-7.4 7.4 3.6-3.6m7.4 3.6-3.6-3.6"/></svg>
+            <span>Network Security</span>
+          </li>
+          <li tabindex="0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 6 5-6 5M12 18h8"/></svg>
+            <span>Linux</span>
+          </li>
+          <li tabindex="0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+            <span>DevSecOps</span>
+          </li>
+          <li tabindex="0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 3 8.3 7 10 4-1.7 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Ethical Hacking</span>
+          </li>
+          <li tabindex="0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1m0-14.2L17 7M7 17l-2.1 2.1"/></svg>
+            <span>Automation</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="about-visual section-reveal">
+        <div class="stage">
+          <div class="tilt">
+            <div class="slab back"></div>
+            <div class="slab crystal"><i class="bevel"></i><i class="prism"></i></div>
+          </div>
+          <img class="portrait" src="assets/images/about/portrait.png" width="1199" height="1312" alt="Prem Kumar with arms folded" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. EDUCATION ==================== -->
+    <section class="education-section" id="education" data-section="education" aria-labelledby="education-title">
+      <div class="education-orb education-orb-one" aria-hidden="true"></div>
+      <div class="education-orb education-orb-two" aria-hidden="true"></div>
+
+      <div class="education-layout">
+        <div class="education-intro reveal">
+          <div class="eyebrow"><span></span> EDUCATION</div>
+          <h2 id="education-title" class="edu-title">The Journey of<br><em>Learning.</em></h2>
+          <p class="intro-copy">
+            My academic journey, from building a strong foundation
+            in school to pursuing an integrated degree in
+            <strong>Cyber Security</strong> at NFSU.
+          </p>
+
+          <figure class="campus-visual">
+            <div class="campus-image-wrap">
+              <img
+                src="https://guwahati.nfsu.ac.in/img/facility/Guwahati/NFSU-Guwhatai-Campus.jpg"
+                alt="National Forensic Sciences University, Guwahati campus entrance"
+                class="campus-image"
+                loading="lazy"
+              >
+              <div class="campus-fallback">
+                <span class="fallback-mark">NFSU</span>
+                <span>GUWAHATI CAMPUS</span>
+              </div>
+            </div>
+            <figcaption>
+              <span class="caption-line"></span>
+              <span>NATIONAL FORENSIC SCIENCES UNIVERSITY</span>
+              <span class="caption-location">GUWAHATI, ASSAM</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="education-timeline" aria-label="Academic history">
+          <div class="timeline-rail"><span class="timeline-progress"></span></div>
+
+          <article class="education-entry current reveal" data-entry="0">
+            <div class="timeline-node nfsu-timeline-node" aria-label="National Forensic Sciences University">
+              <img src="assets/images/education/nfsu-official-logo.webp" alt="Official National Forensic Sciences University logo" loading="lazy">
+            </div>
+            <div class="education-card">
+              <div class="institution-mark nfsu-mark">
+                <img src="assets/images/education/nfsu-official-logo.webp" alt="Official NFSU logo" loading="lazy">
+              </div>
+              <div class="card-content">
+                <div class="card-topline">
+                  <span class="card-kicker">UNDERGRADUATE + POSTGRADUATE</span>
+                  <span class="status-pill"><i></i> Ongoing</span>
+                </div>
+                <h3>National Forensic Sciences<br class="desktop-break"> University, Guwahati</h3>
+                <p class="degree">Integrated B.Tech + M.Tech<br>in <strong>Cyber Security</strong></p>
+                <div class="card-meta">
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                    Currently pursuing
+                  </span>
+                  <b></b>
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                    Guwahati, Assam
+                  </span>
+                </div>
+              </div>
+              <div class="card-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="education-entry reveal" data-entry="1">
+            <div class="timeline-node school-node" aria-label="School education">
+              <img src="assets/images/education/tamil-nadu-emblem.webp" alt="" loading="lazy">
+            </div>
+            <div class="education-card school-card">
+              <div class="institution-mark school-mark">
+                <img src="assets/images/education/tamil-nadu-emblem.webp" alt="Tamil Nadu state emblem" loading="lazy">
+              </div>
+              <div class="card-content">
+                <span class="card-kicker">HIGHER SECONDARY</span>
+                <h3>Sivaganga District<br class="desktop-break"> Government Model School</h3>
+                <p class="degree">Class 11 &amp; 12 <span>(Higher Secondary)</span></p>
+                <div class="card-meta">
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                    Class 11 &amp; 12
+                  </span>
+                  <b></b>
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                    Sivaganga, Tamil Nadu
+                  </span>
+                </div>
+              </div>
+              <div class="card-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="education-entry reveal" data-entry="2">
+            <div class="timeline-node school-node" aria-label="School education">
+              <img src="assets/images/education/tamil-nadu-emblem.webp" alt="" loading="lazy">
+            </div>
+            <div class="education-card school-card">
+              <div class="institution-mark school-mark">
+                <img src="assets/images/education/tamil-nadu-emblem.webp" alt="Tamil Nadu state emblem" loading="lazy">
+              </div>
+              <div class="card-content">
+                <span class="card-kicker">SECONDARY EDUCATION</span>
+                <h3>Government Model Higher<br class="desktop-break"> Secondary School, Keelapoongudi</h3>
+                <p class="degree">Class 10 <span>(Secondary)</span></p>
+                <div class="card-meta">
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                    Class 10
+                  </span>
+                  <b></b>
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                    Keelapoongudi, Tamil Nadu
+                  </span>
+                </div>
+              </div>
+              <div class="card-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SKILLS ==================== -->
+    <section class="skills-page" id="skills" data-section="skills" aria-labelledby="skills-title">
+      <header class="page-header section-reveal">
+        <div class="section-label"><span class="label-rule"></span><span>SKILLS</span></div>
+        <div class="header-trail"><span>TECHNICAL</span><i>/</i><span>SECURITY</span><i>/</i><span>CLOUD</span><b></b></div>
+      </header>
+
+      <div class="skills-layout">
+        <div class="intro section-reveal">
+          <h2 id="skills-title" class="skills-title">My Technical<br><em>Skillset.</em></h2>
+          <div class="intro-description">
+            <span class="intro-rule"></span>
+            <p>A curated set of tools and technologies I use to build, secure and operate modern <strong>cloud infrastructure.</strong></p>
+          </div>
+        </div>
+
+        <div class="showcase section-reveal" aria-label="Interactive skills showcase">
+          <div class="showcase-shell" id="showcase-shell">
+            <nav class="category-tabs" aria-label="Skill categories">
+              <button class="category-tab active" type="button" data-category="cloud" aria-pressed="true"><span class="tab-icon" data-icon="cloud"></span><span>Cloud &amp; Infra</span></button>
+              <button class="category-tab" type="button" data-category="development" aria-pressed="false"><span class="tab-icon" data-icon="code"></span><span>Development</span></button>
+              <button class="category-tab" type="button" data-category="security" aria-pressed="false"><span class="tab-icon" data-icon="shield"></span><span>Security</span></button>
+              <button class="category-tab" type="button" data-category="networking" aria-pressed="false"><span class="tab-icon" data-icon="network"></span><span>Networking</span></button>
+              <button class="category-tab" type="button" data-category="automation" aria-pressed="false"><span class="tab-icon" data-icon="gear"></span><span>Automation</span></button>
+              <button class="category-tab" type="button" data-category="tools" aria-pressed="false"><span class="tab-icon" data-icon="layers"></span><span>Tools</span></button>
+            </nav>
+
+            <article class="skill-panel" id="skill-panel" aria-live="polite">
+              <div class="panel-glass" aria-hidden="true"></div>
+              <div class="cloud-atmosphere" aria-hidden="true"></div>
+              <div class="panel-content">
+                <div class="panel-heading">
+                  <div class="heading-copy">
+                    <p class="panel-kicker" id="category-kicker">CLOUD &amp; INFRASTRUCTURE</p>
+                    <h3 id="category-title">Cloud &amp; Infrastructure</h3>
+                    <p class="panel-description" id="category-description">Design, deploy and secure scalable cloud environments.</p>
+                  </div>
+                </div>
+                <div class="logo-grid" id="logo-grid"></div>
+                <div class="panel-bottom">
+                  <div class="pagination" aria-label="Category progress">
+                    <span class="page-number" id="current-index">01</span><span class="page-total">/ 06</span>
+                    <div class="progress-dots" id="progress-dots"></div>
+                  </div>
+                  <div class="panel-controls">
+                    <button id="previous-category" type="button" aria-label="Previous category"><span>←</span></button>
+                    <button id="next-category" type="button" class="next" aria-label="Next category"><span>→</span></button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PROJECTS ==================== -->
+    <section class="projects-section" id="projects" data-section="projects" aria-labelledby="projects-title">
+      <div class="projects-ambient projects-ambient-blue" aria-hidden="true"></div>
+      <div class="projects-ambient projects-ambient-violet" aria-hidden="true"></div>
+
+      <header class="projects-header section-reveal">
+        <p class="projects-eyebrow">SELECTED WORKS</p>
+        <h2 class="projects-title" id="projects-title">Featured <em>Projects.</em></h2>
+      </header>
+
+      <div
+        class="projects-stage section-reveal"
+        id="projects-stage"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Featured software and cloud security projects"
+      >
+        <button
+          class="stage-orb stage-orb-prev"
+          id="projects-prev"
+          type="button"
+          aria-label="Previous project"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="slides-viewport" id="projects-viewport">
+          <div class="slides-track" id="projects-track">
+            <!-- Slide cards are hydrated by js/projects.js -->
+          </div>
+        </div>
+
+        <button
+          class="stage-orb stage-orb-next"
+          id="projects-next"
+          type="button"
+          aria-label="Next project"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="projects-rail section-reveal" aria-label="Select a project">
+        <div class="rail-track" aria-hidden="true">
+          <span class="rail-fill" id="projects-rail-fill"></span>
+        </div>
+        <div class="rail-tabs" id="projects-rail-tabs" role="tablist" aria-label="Project selector">
+          <!-- Project index buttons hydrated by js/projects.js -->
+        </div>
+      </div>
+
+      <p class="sr-only" id="projects-live" aria-live="polite"></p>
+
+      <!-- Non-intrusive toast notification when project URLs aren't wired yet -->
+      <div class="projects-toast" id="projects-toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Minimal optical lightbox for inspecting full-scale project artwork -->
+      <div class="project-lightbox" id="project-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+        <div class="lightbox-backdrop" data-close-lightbox></div>
+        <figure class="lightbox-frame">
+          <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close expanded preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+          <img id="lightbox-image" src="" alt="">
+          <figcaption class="lightbox-caption">
+            <span id="lightbox-title"></span>
+            <span class="lightbox-category" id="lightbox-category"></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT ==================== -->
+    <section class="contact-section" id="contact" data-section="contact" aria-labelledby="contact-title">
+      <div class="contact-orbit contact-orbit-lg" aria-hidden="true"></div>
+      <div class="contact-orbit contact-orbit-sm" aria-hidden="true"></div>
+
+      <div class="contact-inner">
+        <header class="contact-topbar section-reveal">
+          <div class="contact-eyebrow">CONTACT</div>
+          <div class="contact-avail"><span class="avail-dot" aria-hidden="true"></span>Available for Internships &amp; Collaborations</div>
+        </header>
+
+        <div class="contact-stage">
+          <!-- Left Editorial Sanctuary -->
+          <div class="contact-editorial section-reveal">
+            <h2 class="contact-headline" id="contact-title">
+              Let’s build
+              <em>something secure.</em>
+            </h2>
+
+            <div class="contact-lead-wrap">
+              <span class="contact-lead-rule" aria-hidden="true"></span>
+              <p class="contact-lead-copy">Always open to discussing cloud security architecture, developer tooling, internship opportunities, or collaborating on high-impact builds.</p>
+            </div>
+
+            <div class="contact-dock">
+              <div class="email-capsule">
+                <a class="email-direct-link" data-link="email" href="mailto:prem.cybersecurity@gmail.com" aria-label="Send a Direct Email">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m4 6.5 8 6 8-6"></path></svg>
+                  <span>prem.cybersecurity@gmail.com</span>
+                </a>
+                <button class="copy-email-btn" id="copy-email-btn" type="button">
+                  <span id="copy-email-label">Copy Email</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </button>
+              </div>
+
+              <div class="contact-social-row">
+                <a class="contact-social-chip" data-link="github" href="#">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path></svg>
+                  <span>GitHub</span>
+                  <span class="chip-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a class="contact-social-chip" data-link="linkedin" href="#">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path></svg>
+                  <span>LinkedIn</span>
+                  <span class="chip-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <span class="contact-location-chip">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <span>Tamil Nadu, India</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 3D Flip Executive Portfolio Pass -->
+          <div class="contact-pass-stage section-reveal">
+            <div class="pass-ambient-aura" aria-hidden="true"></div>
+            <div class="pass-crystal-plinth" id="pass-plinth" aria-hidden="true"></div>
+
+            <div class="pass-flip-scene" id="pass-scene">
+              <div class="pass-flip-inner" id="pass-flip-inner">
+                <!-- FRONT FACE: Executive Identity Pass -->
+                <article class="pass-face pass-front" id="pass-front" aria-label="Prem Kumar Portfolio Pass">
+                  <div class="pass-bezel">
+                    <div class="pass-obsidian-surface">
+                      <div class="pass-front-top">
+                        <div class="pass-crest-row">
+                          <span class="pass-monogram">PK</span>
+                          <span class="pass-id">PORTFOLIO PASS · 2026</span>
+                        </div>
+                        <span class="pass-live-pill"><i></i>ACTIVE NOW</span>
+                      </div>
+
+                      <div class="pass-front-center">
+                        <p class="pass-discipline">CLOUD &amp; CYBER SECURITY</p>
+                        <h3 class="pass-name">Prem Kumar</h3>
+                        <p class="pass-affiliation">National Forensic Sciences University<br>Guwahati</p>
+                      </div>
+
+                      <div class="pass-telemetry">
+                        <div>
+                          <div class="telemetry-label">LOCAL TIME</div>
+                          <div class="telemetry-value" id="contact-ist-clock">18:15 IST</div>
+                        </div>
+                        <div>
+                          <div class="telemetry-label">CORE FOCUS</div>
+                          <div class="telemetry-value">AWS · IAM · DevSecOps</div>
+                        </div>
+                        <div>
+                          <div class="telemetry-label">RESPONSE</div>
+                          <div class="telemetry-value">&lt; 24 Hours</div>
+                        </div>
+                      </div>
+
+                      <img
+                        class="pass-emblem-art"
+                        src="assets/images/contact/cloud-shield-crest.jpg"
+                        alt=""
+                        aria-hidden="true"
+                      >
+                    </div>
+                  </div>
+                </article>
+
+                <!-- BACK FACE: Direct Dispatch Message Composer -->
+                <div class="pass-face pass-back" id="pass-back" aria-hidden="true">
+                  <div class="pass-bezel">
+                    <form class="pass-dispatch-surface" id="contact-form" novalidate>
+                      <input type="text" id="contact-honey" name="_honey" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+                      <div class="dispatch-top">
+                        <span class="dispatch-kicker"><i></i>DIRECT DISPATCH</span>
+                        <button class="flip-back-btn" id="flip-back-btn" type="button">↺ Back to Pass</button>
+                      </div>
+
+                      <div class="dispatch-fields">
+                        <div class="dispatch-row-2">
+                          <label class="line-field">
+                            <span class="line-label"><span>01</span><span>YOUR NAME</span></span>
+                            <input id="contact-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+                          </label>
+                          <label class="line-field">
+                            <span class="line-label"><span>02</span><span>EMAIL ADDRESS</span></span>
+                            <input id="contact-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+                          </label>
+                        </div>
+
+                        <label class="line-field line-field-msg">
+                          <span class="line-label"><span>03</span><span>YOUR MESSAGE</span></span>
+                          <textarea id="contact-message" name="message" rows="2" placeholder="Share details about your role, security topic, or project..." required></textarea>
+                        </label>
+                      </div>
+
+                      <div class="dispatch-foot">
+                        <span class="delivery-tag" id="contact-form-status">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                          <span>Direct to Prem’s inbox</span>
+                        </span>
+
+                        <button class="dispatch-submit-btn" id="contact-submit-btn" type="submit">
+                          <span>Send Message</span>
+                          <span aria-hidden="true">→</span>
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pass-action-dock">
+              <button class="dock-btn-primary" id="toggle-pass-btn" type="button" aria-expanded="false" aria-controls="pass-back">
+                <svg id="dock-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span id="dock-toggle-label">Write a Message</span>
+              </button>
+
+              <a class="dock-btn-secondary" data-link="resume" href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Resume PDF</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <footer class="contact-colophon section-reveal">
+          <span>PREM KUMAR &nbsp;·&nbsp; CYBER SECURITY &amp; CLOUD SECURITY</span>
+          <a class="back-top-pill" href="#hero">Back to Top ↑</a>
+        </footer>
+      </div>
+
+      <div class="contact-toast" id="contact-toast" role="status" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/about.js" defer></script>
+  <script src="js/education.js" defer></script>
+  <script src="js/skills.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </body>
-
 </html>
