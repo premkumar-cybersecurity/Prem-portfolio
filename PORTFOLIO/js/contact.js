@@ -3,7 +3,7 @@
 
   const CONTACT_CONFIG = {
     formEndpoint: "https://api.web3forms.com/submit",
-    accessKey: "ebdfd329-5084-4a00-9f12-943cfd93ad43"
+    accessKey: "3a6f660f-bb4a-4245-9c33-2dfa85574ce5"
   };
 
   const section = document.getElementById("contact");
