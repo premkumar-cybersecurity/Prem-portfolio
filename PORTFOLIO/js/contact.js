@@ -2,7 +2,8 @@
   "use strict";
 
   const CONTACT_CONFIG = {
-    formEndpoint: "https://formsubmit.co/ajax/prem.cybersecurity@gmail.com"
+    formEndpoint: "https://api.web3forms.com/submit",
+    accessKey: "ebdfd329-5084-4a00-9f12-943cfd93ad43"
   };
 
   const section = document.getElementById("contact");
@@ -206,18 +207,22 @@
             },
             signal: controller ? controller.signal : undefined,
             body: JSON.stringify({
+              access_key: CONTACT_CONFIG.accessKey,
               name: senderName,
               email: senderEmail,
               message: bodyText,
-              _replyto: senderEmail,
-              _honey: "",
-              _subject: `New Portfolio Contact from ${senderName}`,
-              _captcha: "false",
-              _template: "table"
+              subject: `New Portfolio Contact from ${senderName}`,
+              from_name: "Prem Kumar Portfolio",
+              botcheck: ""
             })
           });
           const data = await res.json().catch(() => ({}));
-          console.log("FormSubmit response:", res.status, data);
+          console.log("Web3Forms response:", res.status, data);
+          if (!res.ok || data.success === "false" || data.success === false) {
+            const serverErr = new Error(data.message || `HTTP ${res.status}`);
+            serverErr.serverMessage = data.message || "";
+            throw serverErr;
+          }
           if (!res.ok || data.success === "false" || data.success === false) {
             const serverErr = new Error(data.message || `HTTP ${res.status}`);
             serverErr.serverMessage = data.message || "";
@@ -252,15 +257,12 @@
             statusEl.classList.remove("is-sent");
             statusLabel.textContent = "Direct to Prem’s inbox";
           }
-          const serverMsg = err && err.serverMessage ? String(err.serverMessage) : "";
           const timedOut = err && err.name === "AbortError";
-          if (timedOut) {
-            showToast("Taking longer than usual. Your message may already be delivered, so please check before resending.");
-          } else if (/activat/i.test(serverMsg)) {
-            showToast("Form needs activation — click 'Activate Form' in prem.cybersecurity@gmail.com (check Spam too).");
-          } else {
-            showToast("Couldn't send right now. Please email prem.cybersecurity@gmail.com directly.");
-          }
+          showToast(
+            timedOut
+              ? "Taking longer than usual — please check your inbox before resending."
+              : "Couldn't send right now. Please email prem.cybersecurity@gmail.com directly."
+          );
         } finally {
           if (timeoutId) window.clearTimeout(timeoutId);
         }
