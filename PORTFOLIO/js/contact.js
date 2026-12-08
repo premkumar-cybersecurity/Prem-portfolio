@@ -223,11 +223,6 @@
             serverErr.serverMessage = data.message || "";
             throw serverErr;
           }
-          if (!res.ok || data.success === "false" || data.success === false) {
-            const serverErr = new Error(data.message || `HTTP ${res.status}`);
-            serverErr.serverMessage = data.message || "";
-            throw serverErr;
-          }
           if (statusEl && statusLabel) {
             statusEl.classList.add("is-sent");
             statusLabel.textContent = "Message Dispatched ✓";

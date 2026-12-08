@@ -283,7 +283,8 @@
   margin-top: 0;
 }
 
-.hero h1 {
+.hero h1,
+.hero .hero-title {
   font-size: calc(var(--k) * 92);
   line-height: 0.92;
   letter-spacing: -0.045em;
@@ -298,7 +299,8 @@
   color: transparent;
 }
 
-.hero .tech h1 {
+.hero .tech h1,
+.hero .tech .hero-title {
   margin-top: calc(var(--k) * 20);
   background: linear-gradient(180deg, #fff 35%, #8fb4e8);
   -webkit-background-clip: text;
@@ -676,16 +678,19 @@
     display: none;
   }
 
-  .hero h1 {
+  .hero h1,
+  .hero .hero-title {
     font-size: 46px;
     margin-top: 8px;
   }
 
-  .hero .tech h1 {
+  .hero .tech h1,
+  .hero .tech .hero-title {
     margin-top: 8px;
   }
 
-  .hero h1 br {
+  .hero h1 br,
+  .hero .hero-title br {
     display: none;
   }
 
@@ -745,7 +750,8 @@
     bottom: 72px;
   }
 
-  .hero h1 {
+  .hero h1,
+  .hero .hero-title {
     font-size: 38px;
   }
 

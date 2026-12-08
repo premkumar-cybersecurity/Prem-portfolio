@@ -23,7 +23,7 @@ PremKumar-Portfolio/
 │   ├── education.css           # Education section, campus visual & scroll-linked timeline
 │   ├── skills.css              # Interactive 6-category technical skillset showcase
 │   ├── projects.css            # Optical split-slide project carousel & lightbox
-│   ├── contact.css             # 3D flip access pass & FormSubmit encrypted dispatch form
+│   ├── contact.css             # 3D flip access pass & Web3Forms direct dispatch form
 │   ├── upcoming.css            # Styles for upcoming.html roadmap & milestone viewer
 │   └── not-found.css           # Styles for 404.html optical lens page
 ├── js/
@@ -33,12 +33,12 @@ PremKumar-Portfolio/
 │   ├── education.js            # Scroll-linked timeline rail & campus image fallback
 │   ├── skills.js               # Skills category switcher, CDN/local fallbacks & scoped keys
 │   ├── projects.js             # Project carousel, two-finger swipe, lightbox & upcoming routing
-│   ├── contact.js              # 3D card tilt, flip pass controls, copy email & FormSubmit AJAX
+│   ├── contact.js              # 3D card tilt, flip pass controls, copy email & Web3Forms AJAX
 │   ├── upcoming.js             # Dynamic project switcher & roadmap milestones for upcoming.html
 │   └── not-found.js            # Interactive optical lens tilt for 404.html
 └── assets/
     ├── resume.pdf              # Downloadable resume PDF linked via js/main.js
-    ├── portfolio-preview.png   # 1200x630 Open Graph / Twitter social sharing banner
+    ├── portfolio-preview-v3.png   # 1200x630 Open Graph / Twitter social sharing banner
     ├── favicon-pr.png          # 192x192 Platinum Noir PR Googlebot-Favicon icon
     ├── favicon-48x48.png       # 48x48 Google Search multiple-of-48 icon
     ├── favicon-32x32.png       # 32x32 crisp tab icon
@@ -51,7 +51,7 @@ PremKumar-Portfolio/
     └── images/
         ├── hero/               # portrait-light.webp, tech-bg.jpg
         ├── about/              # portrait.webp
-        ├── education/          # nfsu-official-logo.webp, tamil-nadu-emblem.webp
+        ├── education/          # nfsu-campus.webp, nfsu-official-logo.webp, tamil-nadu-emblem.webp
         ├── skills/             # aws-logo-user.webp, wireshark-user.webp
         ├── projects/           # pnr-monitor.webp, habitly-showcase.webp, password-manager-showcase.webp, cloud-security-lab.webp
         └── contact/            # cloud-shield-crest.webp
@@ -60,5 +60,5 @@ PremKumar-Portfolio/
 ## Configuration & Deployment Notes
 
 1. **External Links & Resume**: Update social/email/resume URLs inside `LINKS` in [js/main.js](js/main.js). Your downloadable PDF lives at [assets/resume.pdf](assets/resume.pdf).
-2. **Contact Form (FormSubmit)**: [js/contact.js](js/contact.js) submits directly via AJAX to `formsubmit.co`. After deploying to a new live domain, send one test message and click the one-time activation link delivered to your Gmail inbox.
+2. **Contact Form (Web3Forms)**: [js/contact.js](js/contact.js) submits directly via AJAX JSON to `api.web3forms.com/submit` using your configured `accessKey`. Restrict your key to `https://premkumar-cybersecurity.vercel.app/` in the Web3Forms dashboard.
 3. **Static Hosting (Vercel)**: `index.html`, `upcoming.html`, `404.html`, `robots.txt`, and `sitemap.xml` are static-ready with zero build steps required.

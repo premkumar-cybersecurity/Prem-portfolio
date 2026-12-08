@@ -1038,6 +1038,14 @@
   .pass-crystal-plinth {
     display: none;
   }
+
+  .contact-colophon {
+    gap: 12px;
+  }
+
+  .back-top-pill {
+    margin-left: auto;
+  }
 }
 
 @media (hover: none), (pointer: coarse) {
