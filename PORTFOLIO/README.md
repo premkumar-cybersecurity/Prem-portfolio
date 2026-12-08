@@ -9,10 +9,12 @@ A modular, responsive portfolio combining **Home**, **About**, **Education**, **
 ```text
 PremKumar-Portfolio/
 ├── index.html                  # Primary single-page portfolio & SEO / Open Graph / Schema.org metadata
+├── favicon.ico                 # Multi-size 48x48 / 32x32 / 16x16 root Platinum Noir PR favicon
 ├── upcoming.html               # Upcoming project roadmap stage (Cloud Security Lab & Password Manager)
 ├── 404.html                    # Custom optical-lens 404 fallback page
 ├── robots.txt                  # Search crawler rules & sitemap reference
 ├── sitemap.xml                 # XML sitemap for https://premkumar-cybersecurity.vercel.app/
+├── vercel.json                 # Production HTTP security headers for Vercel deployment
 ├── README.md                   # Documentation & deployment guide
 ├── css/
 │   ├── base.css                # Reset, shared fixed backdrop, persistent navbar & scroll reveals
@@ -37,18 +39,22 @@ PremKumar-Portfolio/
 └── assets/
     ├── resume.pdf              # Downloadable resume PDF linked via js/main.js
     ├── portfolio-preview.png   # 1200x630 Open Graph / Twitter social sharing banner
-    ├── favicon.png             # 192x192 Platinum Noir PR browser icon
+    ├── favicon-pr.png          # 192x192 Platinum Noir PR Googlebot-Favicon icon
+    ├── favicon-48x48.png       # 48x48 Google Search multiple-of-48 icon
     ├── favicon-32x32.png       # 32x32 crisp tab icon
     ├── favicon-16x16.png       # 16x16 crisp tab icon
+    ├── favicon.png             # 192x192 legacy fallback icon
     ├── apple-touch-icon.png    # 180x180 iOS / home-screen icon
-    ├── icons/tools/            # Hero marquee SVGs & offline fallbacks
+    ├── icons/
+    │   ├── tools/              # Hero marquee SVGs & offline fallbacks
+    │   └── skills/             # Bundled local SVGs for instant Skills grid loading
     └── images/
         ├── hero/               # portrait-light.webp, tech-bg.jpg
-        ├── about/              # portrait.png
+        ├── about/              # portrait.webp
         ├── education/          # nfsu-official-logo.webp, tamil-nadu-emblem.webp
         ├── skills/             # aws-logo-user.webp, wireshark-user.webp
-        ├── projects/           # pnr-monitor.webp, habitly-showcase.png, password-manager-showcase.png, cloud-security-lab.png
-        └── contact/            # cloud-shield-crest.jpg
+        ├── projects/           # pnr-monitor.webp, habitly-showcase.webp, password-manager-showcase.webp, cloud-security-lab.webp
+        └── contact/            # cloud-shield-crest.webp
 ```
 
 ## Configuration & Deployment Notes

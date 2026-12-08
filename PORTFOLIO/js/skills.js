@@ -17,6 +17,7 @@
     node.innerHTML = iconMarkup[node.dataset.icon] || "";
   });
 
+  const localSkill = file => `assets/icons/skills/${file}`;
   const simple = (slug, color) => `https://cdn.simpleicons.org/${slug}/${color}`;
   const devicon = (slug, variant = "original") =>
     `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${slug}/${slug}-${variant}.svg`;
@@ -30,10 +31,10 @@
       description: "Currently learning cloud concepts and exploring how modern cloud and container platforms are structured and secured.",
       logos: [
         logo("AWS", "#ff9900", ["assets/images/skills/aws-logo-user.webp", "assets/icons/tools/aws.svg"]),
-        logo("Azure", "#1687e8", [devicon("azure"), "assets/icons/tools/azure.svg"]),
-        logo("GCP", "#4285f4", [simple("googlecloud", "4285F4"), devicon("googlecloud"), "assets/icons/tools/gcp.svg"]),
-        logo("Docker", "#2496ed", [simple("docker", "2496ED"), devicon("docker")]),
-        logo("Kubernetes", "#326ce5", [simple("kubernetes", "326CE5"), devicon("kubernetes", "plain"), "assets/icons/tools/kubernetes.svg"])
+        logo("Azure", "#1687e8", ["assets/icons/tools/azure.svg", devicon("azure")]),
+        logo("GCP", "#4285f4", ["assets/icons/tools/gcp.svg", simple("googlecloud", "4285F4"), devicon("googlecloud")]),
+        logo("Docker", "#2496ed", [localSkill("docker.svg"), simple("docker", "2496ED"), devicon("docker")]),
+        logo("Kubernetes", "#326ce5", ["assets/icons/tools/kubernetes.svg", simple("kubernetes", "326CE5"), devicon("kubernetes", "plain")])
       ]
     },
     {
@@ -42,11 +43,11 @@
       title: "Programming & Development",
       description: "Building practical scripts and web tools while strengthening Python, Bash, and core programming fundamentals.",
       logos: [
-        logo("Python", "#3776ab", [devicon("python"), simple("python", "3776AB")]),
-        logo("Bash", "#4eaa25", [devicon("bash"), simple("gnubash", "4EAA25")]),
-        logo("Java", "#ed8b00", [devicon("java"), simple("openjdk", "437291")]),
-        logo("JavaScript", "#e6c900", [devicon("javascript"), simple("javascript", "F7DF1E")]),
-        logo("Node.js", "#5fa04e", [devicon("nodejs"), simple("nodedotjs", "5FA04E")])
+        logo("Python", "#3776ab", [localSkill("python.svg"), devicon("python"), simple("python", "3776AB")]),
+        logo("Bash", "#4eaa25", [localSkill("bash.svg"), devicon("bash"), simple("gnubash", "4EAA25")]),
+        logo("Java", "#ed8b00", [localSkill("java.svg"), devicon("java"), simple("openjdk", "437291")]),
+        logo("JavaScript", "#e6c900", [localSkill("javascript.svg"), devicon("javascript"), simple("javascript", "F7DF1E")]),
+        logo("Node.js", "#5fa04e", [localSkill("nodejs.svg"), devicon("nodejs"), simple("nodedotjs", "5FA04E")])
       ]
     },
     {
@@ -56,10 +57,10 @@
       description: "Exploring packet inspection, reconnaissance, and security testing tools through academic labs and hands-on practice.",
       logos: [
         logo("Wireshark", "#1679a7", ["assets/images/skills/wireshark-user.webp", "assets/icons/tools/wireshark.svg"]),
-        logo("Nmap", "#4e8ca6", ["https://nmap.org/images/nmap-logo-64px.svg", "https://nmap.org/images/nmap-logo-64px.png", "https://nmap.org/images/nmap-project-logo.svg"]),
-        logo("Burp Suite", "#ff6633", [simple("burpsuite", "FF6633")]),
-        logo("Metasploit", "#2596cd", [simple("metasploit", "2596CD")]),
-        logo("OWASP", "#222222", [simple("owasp", "000000")])
+        logo("Nmap", "#4e8ca6", [localSkill("nmap.png"), "https://nmap.org/images/nmap-logo-64px.svg", "https://nmap.org/images/nmap-logo-64px.png"]),
+        logo("Burp Suite", "#ff6633", [localSkill("burpsuite.svg"), simple("burpsuite", "FF6633")]),
+        logo("Metasploit", "#2596cd", [localSkill("metasploit.svg"), simple("metasploit", "2596CD")]),
+        logo("OWASP", "#222222", [localSkill("owasp.svg"), simple("owasp", "000000")])
       ]
     },
     {
@@ -68,11 +69,11 @@
       title: "Networking & Systems",
       description: "Working with Linux systems and networking fundamentals to analyze traffic, host configurations, and connectivity.",
       logos: [
-        logo("Linux", "#d7a900", [devicon("linux"), simple("linux", "FCC624"), "assets/icons/tools/linux.svg"]),
-        logo("Kali Linux", "#557c94", [simple("kalilinux", "557C94")]),
-        logo("Ubuntu", "#e95420", [devicon("ubuntu"), simple("ubuntu", "E95420")]),
-        logo("Windows", "#1687e8", [devicon("windows8"), simple("windows", "0078D4")]),
-        logo("Cloudflare", "#f38020", [simple("cloudflare", "F38020")])
+        logo("Linux", "#d7a900", ["assets/icons/tools/linux.svg", devicon("linux"), simple("linux", "FCC624")]),
+        logo("Kali Linux", "#557c94", [localSkill("kalilinux.svg"), simple("kalilinux", "557C94")]),
+        logo("Ubuntu", "#e95420", [localSkill("ubuntu.svg"), devicon("ubuntu"), simple("ubuntu", "E95420")]),
+        logo("Windows", "#1687e8", [localSkill("windows.svg"), devicon("windows8"), simple("windows", "0078D4")]),
+        logo("Cloudflare", "#f38020", [localSkill("cloudflare.svg"), simple("cloudflare", "F38020")])
       ]
     },
     {
@@ -81,11 +82,11 @@
       title: "Automation & Operations",
       description: "Learning infrastructure-as-code and CI/CD workflows alongside Bash scripting to automate repeatable tasks.",
       logos: [
-        logo("Terraform", "#844fba", [simple("terraform", "844FBA")]),
-        logo("Ansible", "#ee0000", [simple("ansible", "EE0000")]),
-        logo("Jenkins", "#d24939", [simple("jenkins", "D24939")]),
-        logo("GitHub Actions", "#2088ff", [simple("githubactions", "2088FF")]),
-        logo("Bash", "#4eaa25", [devicon("bash"), simple("gnubash", "4EAA25")])
+        logo("Terraform", "#844fba", [localSkill("terraform.svg"), simple("terraform", "844FBA")]),
+        logo("Ansible", "#ee0000", [localSkill("ansible.svg"), simple("ansible", "EE0000")]),
+        logo("Jenkins", "#d24939", [localSkill("jenkins.svg"), simple("jenkins", "D24939")]),
+        logo("GitHub Actions", "#2088ff", [localSkill("githubactions.svg"), simple("githubactions", "2088FF")]),
+        logo("Bash", "#4eaa25", [localSkill("bash.svg"), devicon("bash"), simple("gnubash", "4EAA25")])
       ]
     },
     {
@@ -94,11 +95,11 @@
       title: "Tools & Workflow",
       description: "Using Git and GitHub daily for version control while exploring editor workflows and API testing tools.",
       logos: [
-        logo("Git", "#f05032", [devicon("git"), simple("git", "F05032")]),
-        logo("GitHub", "#181717", [devicon("github"), simple("github", "181717")]),
-        logo("VS Code", "#007acc", [devicon("vscode"), simple("visualstudiocode", "007ACC")]),
-        logo("Postman", "#ff6c37", [simple("postman", "FF6C37")]),
-        logo("GitLab", "#fc6d26", [simple("gitlab", "FC6D26")])
+        logo("Git", "#f05032", [localSkill("git.svg"), devicon("git"), simple("git", "F05032")]),
+        logo("GitHub", "#181717", [localSkill("github.svg"), devicon("github"), simple("github", "181717")]),
+        logo("VS Code", "#007acc", [localSkill("vscode.svg"), devicon("vscode"), simple("visualstudiocode", "007ACC")]),
+        logo("Postman", "#ff6c37", [localSkill("postman.svg"), simple("postman", "FF6C37")]),
+        logo("GitLab", "#fc6d26", [localSkill("gitlab.svg"), simple("gitlab", "FC6D26")])
       ]
     }
   ];
@@ -297,4 +298,24 @@
   }
 
   renderCategory(0, true);
+
+  // Preload all remaining local category logos silently during idle time for instant tab switches
+  const preloadRemainingLogos = () => {
+    const seen = new Set();
+    categories.slice(1).forEach(cat => {
+      cat.logos.forEach(item => {
+        const primary = item.sources && item.sources[0];
+        if (!primary || seen.has(primary)) return;
+        seen.add(primary);
+        const pre = new Image();
+        pre.decoding = "async";
+        pre.src = primary;
+      });
+    });
+  };
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(preloadRemainingLogos, { timeout: 1200 });
+  } else {
+    window.setTimeout(preloadRemainingLogos, 150);
+  }
 })();

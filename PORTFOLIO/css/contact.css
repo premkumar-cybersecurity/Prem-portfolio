@@ -972,6 +972,18 @@
     width: 100%;
     padding: 6px 6px 6px 14px;
     gap: 8px;
+    border-color: rgba(77, 163, 255, 0.36);
+    box-shadow:
+      0 10px 24px rgba(18, 34, 68, 0.1),
+      0 0 16px rgba(77, 163, 255, 0.15),
+      inset 0 1px 0 #ffffff;
+  }
+
+  .contact-social-chip {
+    border-color: rgba(77, 163, 255, 0.28);
+    box-shadow:
+      0 8px 18px rgba(24, 38, 70, 0.08),
+      0 0 12px rgba(77, 163, 255, 0.12);
   }
 
   .email-direct-link {
@@ -1004,6 +1016,14 @@
 
   .pass-bezel {
     padding: 18px 18px 20px;
+    box-shadow:
+      0 22px 46px rgba(10, 20, 42, 0.2),
+      0 0 26px rgba(77, 163, 255, 0.26),
+      0 0 44px rgba(122, 92, 255, 0.14);
+  }
+
+  .pass-bezel::before {
+    background: linear-gradient(120deg, #4da3ff 0%, #7a5cff 48%, #ffb36b 100%);
   }
 
   .pass-telemetry {
