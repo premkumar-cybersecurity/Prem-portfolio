@@ -60,9 +60,13 @@
     let closest = 0;
     let smallestDistance = Infinity;
 
-    entries.forEach((entry, index) => {
-      const card = entry.querySelector(".education-card") || entry;
-      const rect = card.getBoundingClientRect();
+    // Batch all DOM geometry reads before any writes to avoid forced reflows
+    const entryCards = entries.map(entry => entry.querySelector(".education-card") || entry);
+    const cardRects = entryCards.map(card => card.getBoundingClientRect());
+    const entryRects = progress ? [entries[0].getBoundingClientRect(), entries[entries.length - 1].getBoundingClientRect()] : null;
+    const sectionRect = section.getBoundingClientRect();
+
+    cardRects.forEach((rect, index) => {
       const centre = rect.top + rect.height / 2;
       const distance = Math.abs(centre - focusY);
       if (distance < smallestDistance) {
@@ -72,24 +76,23 @@
     });
 
     // Activate final stop once bottom of section passes viewport while scrolling downwards
-    const sectionRect = section.getBoundingClientRect();
     const sectionEndReached = sectionRect.bottom <= vh + 4 && sectionRect.top < 0;
     if (sectionEndReached) closest = entries.length - 1;
 
     setActive(closest);
 
     if (progress) {
-      if (sectionEndReached) {
-        progress.style.height = "100%";
-      } else {
-        const first = entries[0].getBoundingClientRect();
-        const last = entries[entries.length - 1].getBoundingClientRect();
+      let ratio = 1;
+      if (!sectionEndReached && entryRects) {
+        const first = entryRects[0];
+        const last = entryRects[1];
         const start = first.top + first.height / 2;
         const end = last.top + last.height / 2;
         const span = Math.max(1, start - end);
         const moved = Math.min(span, Math.max(0, start - focusY));
-        progress.style.height = `${(moved / span) * 100}%`;
+        ratio = moved / span;
       }
+      progress.style.transform = `scaleY(${ratio.toFixed(4)})`;
     }
 
     ticking = false;

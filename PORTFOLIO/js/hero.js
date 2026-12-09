@@ -12,7 +12,7 @@
   const small = window.matchMedia("(max-width: 860px)");
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  let target = 100;
+  let target = small.matches ? 100 : 100;
   let cur = 100;
   let drag = false;
   let touched = false;
@@ -21,12 +21,28 @@
   let ty = 0.62;
   let vel = 0;
   let visible = true;
+  let heroW = hero.clientWidth;
+  let heroH = hero.clientHeight;
+  let lastClipPos = null;
+
+  function syncHeroSize() {
+    heroW = hero.clientWidth;
+    heroH = hero.clientHeight;
+  }
 
   // Draws the curved boundary: a soft bulge following the cursor plus a subtle wave
   function shape(t) {
-    const W = hero.clientWidth;
-    const H = hero.clientHeight;
+    const W = heroW;
+    const H = heroH;
     if (!W || !H) return;
+
+    if (small.matches) {
+      if (lastClipPos !== cur) {
+        tech.style.clipPath = `inset(0 0 0 ${cur}%)`;
+        lastClipPos = cur;
+      }
+      return;
+    }
 
     const base = (cur / 100) * W;
     const fade = Math.min(1, Math.min(cur, 100 - cur) / 10);
@@ -45,9 +61,8 @@
       d += (i ? "L" : "M") + x(y).toFixed(1) + " " + y.toFixed(1);
     }
 
-    tech.style.clipPath = small.matches
-      ? `inset(0 0 0 ${cur}%)`
-      : `path("${d}L${W + 90} ${H}L${W + 90} 0Z")`;
+    tech.style.clipPath = `path("${d}L${W + 90} ${H}L${W + 90} 0Z")`;
+    lastClipPos = null;
 
     paths.forEach(p => {
       p.setAttribute("d", d);
@@ -112,7 +127,10 @@
     }).observe(hero);
   }
 
-  window.addEventListener("resize", wake);
+  window.addEventListener("resize", () => {
+    syncHeroSize();
+    wake();
+  });
 
   function markUsed() {
     touched = true;
@@ -191,11 +209,17 @@
     go(small.matches ? 100 : 55);
   }
 
-  small.addEventListener("change", applyLayout);
+  small.addEventListener("change", () => {
+    syncHeroSize();
+    applyLayout();
+  });
   paint();
-  wake();
-
-  window.setTimeout(() => {
-    if (!touched) applyLayout();
-  }, 700);
+  if (small.matches) {
+    shape(0);
+  } else {
+    wake();
+    window.setTimeout(() => {
+      if (!touched && !small.matches) applyLayout();
+    }, 700);
+  }
 })();

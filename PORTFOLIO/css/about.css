@@ -347,6 +347,10 @@
     bottom: 18px;
   }
 
+  .about .portrait {
+    filter: drop-shadow(0 10px 14px rgba(25, 35, 70, 0.14));
+  }
+
   .about .badges {
     gap: 10px;
   }

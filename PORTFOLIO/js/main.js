@@ -93,58 +93,89 @@
   // DOMINANCE-DRIVEN BACKDROP CROSS-FADE & HOME BOTTOM-EDGE FADE
   // =========================================================================
   let ticking = false;
+  let lastDominantId = "";
+  let lastLightAlpha = "";
+  let lastHeroFadeAlpha = "";
+  let lastThemeColor = "";
+  let lastPinned = null;
+  let lastNavDark = null;
 
   function updateScrollIntegrity() {
     const vh = window.innerHeight || document.documentElement.clientHeight || 800;
     const scrollY = window.scrollY || window.pageYOffset || 0;
 
-    // 1. Measure viewport dominance across all 5 sections
+    // 1. Batch all DOM geometry reads before any writes to avoid forced reflows
+    const secRects = sections.map(sec => ({
+      id: sec.dataset.section || sec.id,
+      rect: sec.getBoundingClientRect()
+    }));
+    const heroRect = hero ? hero.getBoundingClientRect() : null;
+
     let dominantId = "hero";
     let maxVisible = -1;
 
-    for (const sec of sections) {
-      const rect = sec.getBoundingClientRect();
-      const visible = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+    for (const item of secRects) {
+      const visible = Math.max(0, Math.min(item.rect.bottom, vh) - Math.max(item.rect.top, 0));
       if (visible > maxVisible) {
         maxVisible = visible;
-        dominantId = sec.dataset.section || sec.id;
+        dominantId = item.id;
       }
     }
-
-    state.activeSection = dominantId;
-    body.dataset.activeSection = dominantId;
-    setActiveNavLink(dominantId);
 
     // 2. Cross-fade shared backdrop around 50/50 dominance between Home & About
     let lightAlpha = 1;
     let heroFadeAlpha = 0;
 
-    if (hero) {
-      const heroRect = hero.getBoundingClientRect();
+    if (heroRect) {
       const heroBottomRatio = heroRect.bottom / vh;
-
       // 0 while Home dominates (>= 62% of viewport), 1 once About dominates (<= 38%)
       lightAlpha = smoothstep(0.62, 0.38, heroBottomRatio);
-
       // Zero fade at top so Home looks identical to original; feathers via GPU opacity on scroll
       heroFadeAlpha = scrollY <= 2 ? 0 : smoothstep(2, 180, scrollY);
     }
 
-    root.style.setProperty("--light-alpha", lightAlpha.toFixed(4));
-    root.style.setProperty("--hero-fade-alpha", heroFadeAlpha.toFixed(4));
+    const lightAlphaStr = lightAlpha.toFixed(4);
+    const heroFadeAlphaStr = heroFadeAlpha.toFixed(4);
+    const pinned = scrollY >= 24;
+    const heroIsDark = hero && hero.dataset.heroTheme === "tech";
+    const navDark = dominantId === "hero" && heroIsDark && lightAlpha < 0.5;
+    const themeColor = lightAlpha >= 0.5 ? "#f5f7fb" : "#0b1018";
 
-    if (themeMeta) {
-      themeMeta.setAttribute("content", lightAlpha >= 0.5 ? "#f5f7fb" : "#0b1018");
+    // 3. Apply only changed DOM writes
+    state.activeSection = dominantId;
+    if (dominantId !== lastDominantId) {
+      lastDominantId = dominantId;
+      body.dataset.activeSection = dominantId;
+      setActiveNavLink(dominantId);
     }
 
-    // 3. Persistent Navbar handoff from Hero split-nav
-    const pinned = scrollY >= 24;
-    if (hero) hero.classList.toggle("nav-pinned", pinned);
-    if (siteNav) {
-      siteNav.classList.toggle("is-visible", pinned);
-      const heroIsDark = hero && hero.dataset.heroTheme === "tech";
-      siteNav.classList.toggle("is-dark", dominantId === "hero" && heroIsDark && lightAlpha < 0.5);
-      if (!pinned) setNavOpen(false);
+    if (lightAlphaStr !== lastLightAlpha) {
+      lastLightAlpha = lightAlphaStr;
+      root.style.setProperty("--light-alpha", lightAlphaStr);
+    }
+
+    if (heroFadeAlphaStr !== lastHeroFadeAlpha) {
+      lastHeroFadeAlpha = heroFadeAlphaStr;
+      root.style.setProperty("--hero-fade-alpha", heroFadeAlphaStr);
+    }
+
+    if (themeMeta && themeColor !== lastThemeColor) {
+      lastThemeColor = themeColor;
+      themeMeta.setAttribute("content", themeColor);
+    }
+
+    if (pinned !== lastPinned) {
+      lastPinned = pinned;
+      if (hero) hero.classList.toggle("nav-pinned", pinned);
+      if (siteNav) {
+        siteNav.classList.toggle("is-visible", pinned);
+        if (!pinned) setNavOpen(false);
+      }
+    }
+
+    if (siteNav && navDark !== lastNavDark) {
+      lastNavDark = navDark;
+      siteNav.classList.toggle("is-dark", navDark);
     }
 
     ticking = false;
@@ -167,7 +198,6 @@
   window.addEventListener("pageshow", updateScrollIntegrity);
   window.addEventListener("heroThemeChange", requestUpdate);
   updateScrollIntegrity();
-  window.requestAnimationFrame(updateScrollIntegrity);
 
   // =========================================================================
   // FAST GPU-SMOOTH ANCHOR JUMPS (Prevents lag on multi-section jumps like Projects -> Home)

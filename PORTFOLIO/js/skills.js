@@ -130,7 +130,7 @@
     }
   }
 
-  function createLogoTile(item, index) {
+  function createLogoTile(item, index, eagerDisplay = false) {
     const tile = document.createElement("button");
     tile.type = "button";
     tile.className = "logo-tile" + (index === 0 ? " featured" : "");
@@ -140,9 +140,9 @@
 
     const img = document.createElement("img");
     img.alt = `${item.name} logo`;
-    img.decoding = "sync";
+    img.decoding = eagerDisplay ? "sync" : "async";
     img.loading = "eager";
-    img.fetchPriority = "high";
+    if (!eagerDisplay) img.fetchPriority = "low";
     img.referrerPolicy = "no-referrer";
 
     let sourceIndex = 0;
@@ -190,21 +190,32 @@
     return tile;
   }
 
-  function getCategoryTiles(index) {
+  function getCategoryTiles(index, eagerDisplay = true) {
     if (!categoryTilesCache[index]) {
-      categoryTilesCache[index] = categories[index].logos.map(createLogoTile);
+      categoryTilesCache[index] = categories[index].logos.map((item, i) =>
+        createLogoTile(item, i, eagerDisplay)
+      );
     }
     return categoryTilesCache[index];
   }
 
-  function applyCategory(item, index) {
+  function applyCategory(item, index, boostPriority = false) {
     kickerEl.textContent = item.kicker;
     titleEl.textContent = item.title;
     descriptionEl.textContent = item.description;
     indexEl.textContent = String(index + 1).padStart(2, "0");
 
-    const tiles = getCategoryTiles(index);
-    tiles.forEach(tile => tile.classList.remove("touched"));
+    const tiles = getCategoryTiles(index, boostPriority);
+    tiles.forEach(tile => {
+      tile.classList.remove("touched");
+      if (boostPriority) {
+        const tileImg = tile.querySelector("img");
+        if (tileImg) {
+          tileImg.decoding = "sync";
+          tileImg.fetchPriority = "high";
+        }
+      }
+    });
     grid.replaceChildren(...tiles);
 
     dots.replaceChildren(
@@ -230,14 +241,14 @@
     window.clearTimeout(renderTimer);
 
     if (immediate || !finePointer.matches) {
-      applyCategory(item, activeIndex);
+      applyCategory(item, activeIndex, !immediate);
       panel.classList.remove("is-changing");
       return;
     }
 
     panel.classList.add("is-changing");
     renderTimer = window.setTimeout(() => {
-      applyCategory(item, activeIndex);
+      applyCategory(item, activeIndex, true);
       panel.classList.remove("is-changing");
     }, 150);
   }
@@ -322,17 +333,40 @@
 
   renderCategory(0, true);
 
-  // Pre-build, retain, and decode all remaining category tiles right after first paint
-  // so mobile tab switches swap already-decoded DOM nodes instantaneously.
+  // Pre-build, retain, and decode remaining category tiles once the user nears
+  // the Skills section (or after initial page load settles) so startup TBT stays low
+  // while tab switches on mobile swap already-decoded DOM nodes instantaneously.
+  let remainingPreloaded = false;
   const preloadRemainingCategories = () => {
+    if (remainingPreloaded) return;
+    remainingPreloaded = true;
     for (let i = 1; i < categories.length; i++) {
-      getCategoryTiles(i);
+      getCategoryTiles(i, false);
     }
   };
 
-  if ("requestAnimationFrame" in window) {
-    window.requestAnimationFrame(() => window.setTimeout(preloadRemainingCategories, 0));
-  } else {
-    window.setTimeout(preloadRemainingCategories, 0);
+  if ("IntersectionObserver" in window) {
+    const preloadObserver = new IntersectionObserver(
+      entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          preloadRemainingCategories();
+          preloadObserver.disconnect();
+        }
+      },
+      { rootMargin: "1200px 0px" }
+    );
+    preloadObserver.observe(section);
   }
+
+  window.addEventListener(
+    "load",
+    () => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(preloadRemainingCategories, { timeout: 2500 });
+      } else {
+        window.setTimeout(preloadRemainingCategories, 1800);
+      }
+    },
+    { once: true }
+  );
 })();
