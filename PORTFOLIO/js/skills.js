@@ -116,11 +116,18 @@
 
   let activeIndex = 0;
   let renderTimer = 0;
+  const categoryTilesCache = new Array(categories.length);
 
   function hexToRgb(hex) {
     const clean = hex.replace("#", "");
     const n = parseInt(clean, 16);
     return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+  }
+
+  function warmImageDecode(img) {
+    if (typeof img.decode === "function") {
+      img.decode().catch(() => {});
+    }
   }
 
   function createLogoTile(item, index) {
@@ -133,8 +140,9 @@
 
     const img = document.createElement("img");
     img.alt = `${item.name} logo`;
-    img.decoding = "async";
+    img.decoding = "sync";
     img.loading = "eager";
+    img.fetchPriority = "high";
     img.referrerPolicy = "no-referrer";
 
     let sourceIndex = 0;
@@ -155,8 +163,12 @@
       }
     };
 
+    img.addEventListener("load", () => warmImageDecode(img));
     img.addEventListener("error", tryNext);
     tryNext();
+    if (img.complete && img.naturalWidth > 0) {
+      warmImageDecode(img);
+    }
 
     const label = document.createElement("span");
     label.className = "logo-name";
@@ -178,12 +190,22 @@
     return tile;
   }
 
+  function getCategoryTiles(index) {
+    if (!categoryTilesCache[index]) {
+      categoryTilesCache[index] = categories[index].logos.map(createLogoTile);
+    }
+    return categoryTilesCache[index];
+  }
+
   function applyCategory(item, index) {
     kickerEl.textContent = item.kicker;
     titleEl.textContent = item.title;
     descriptionEl.textContent = item.description;
     indexEl.textContent = String(index + 1).padStart(2, "0");
-    grid.replaceChildren(...item.logos.map(createLogoTile));
+
+    const tiles = getCategoryTiles(index);
+    tiles.forEach(tile => tile.classList.remove("touched"));
+    grid.replaceChildren(...tiles);
 
     dots.replaceChildren(
       ...categories.map((_, i) => {
@@ -200,12 +222,14 @@
     });
   }
 
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
   function renderCategory(index, immediate = false) {
     activeIndex = (index + categories.length) % categories.length;
     const item = categories[activeIndex];
     window.clearTimeout(renderTimer);
 
-    if (immediate) {
+    if (immediate || !finePointer.matches) {
       applyCategory(item, activeIndex);
       panel.classList.remove("is-changing");
       return;
@@ -279,7 +303,6 @@
   }
 
   // Subtle desktop parallax + cursor border glow spotlight on fine-pointer devices
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   if (finePointer.matches && shell) {
     shell.addEventListener("pointermove", event => {
       const rect = shell.getBoundingClientRect();
@@ -299,23 +322,17 @@
 
   renderCategory(0, true);
 
-  // Preload all remaining local category logos silently during idle time for instant tab switches
-  const preloadRemainingLogos = () => {
-    const seen = new Set();
-    categories.slice(1).forEach(cat => {
-      cat.logos.forEach(item => {
-        const primary = item.sources && item.sources[0];
-        if (!primary || seen.has(primary)) return;
-        seen.add(primary);
-        const pre = new Image();
-        pre.decoding = "async";
-        pre.src = primary;
-      });
-    });
+  // Pre-build, retain, and decode all remaining category tiles right after first paint
+  // so mobile tab switches swap already-decoded DOM nodes instantaneously.
+  const preloadRemainingCategories = () => {
+    for (let i = 1; i < categories.length; i++) {
+      getCategoryTiles(i);
+    }
   };
-  if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(preloadRemainingLogos, { timeout: 1200 });
+
+  if ("requestAnimationFrame" in window) {
+    window.requestAnimationFrame(() => window.setTimeout(preloadRemainingCategories, 0));
   } else {
-    window.setTimeout(preloadRemainingLogos, 150);
+    window.setTimeout(preloadRemainingCategories, 0);
   }
 })();

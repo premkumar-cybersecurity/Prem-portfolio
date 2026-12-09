@@ -50,15 +50,24 @@
   section.addEventListener("pointerleave", () => move(0, 0));
 
   // Interest badges: radial flood fill from cursor/touch origin
-  section.querySelectorAll(".badges li").forEach(badge => {
-    let timer = 0;
+  const badges = Array.from(section.querySelectorAll(".badges li"));
+  let activeTouchTimer = 0;
+
+  const clearLitBadges = except => {
+    badges.forEach(item => {
+      if (item !== except) item.classList.remove("lit");
+    });
+  };
+
+  badges.forEach(badge => {
     const origin = e => {
       const r = badge.getBoundingClientRect();
       badge.style.setProperty("--mx", e.clientX - r.left + "px");
       badge.style.setProperty("--my", e.clientY - r.top + "px");
     };
     const on = e => {
-      window.clearTimeout(timer);
+      window.clearTimeout(activeTouchTimer);
+      clearLitBadges(badge);
       origin(e);
       badge.classList.add("lit");
     };
@@ -76,7 +85,15 @@
     badge.addEventListener("pointerdown", e => {
       if (e.pointerType === "mouse") return;
       on(e);
-      timer = window.setTimeout(() => badge.classList.remove("lit"), 1400);
+      activeTouchTimer = window.setTimeout(() => badge.classList.remove("lit"), 1400);
     });
+  });
+
+  document.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse") return;
+    if (!e.target.closest(".about .badges li")) {
+      window.clearTimeout(activeTouchTimer);
+      clearLitBadges();
+    }
   });
 })();
